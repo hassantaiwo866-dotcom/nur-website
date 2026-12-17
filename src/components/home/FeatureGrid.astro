@@ -1,12 +1,20 @@
 ---
 const features = [
-  { number: "01", symbol: "◌", name: "Nūr Shield", category: "PROTECTION", title: "Create stronger boundaries.", description: "Nūr's protection system is being developed to help limit access to selected websites and support more intentional use of your device.", note: "Protection foundation in development" },
-  { number: "02", symbol: "◎", name: "Focus", category: "INTENTION", title: "Give your attention somewhere meaningful.", description: "Set an intention, choose a session length and make time for the task in front of you. Focus sessions can retain their state and record completed activity.", note: "Focus foundation implemented; release flow to verify" },
-  { number: "03", symbol: "↺", name: "Reset & Recovery", category: "RECOVERY", title: "Begin again without shame.", description: "Use a recovery activity and, if you choose, reflect on whether it helped. You can skip the feedback; a difficult moment does not define you.", note: "Recovery activity and optional feedback foundation" },
-  { number: "04", symbol: "⌁", name: "Insights & Growth", category: "REFLECTION", title: "Notice what is helping you move forward.", description: "Review recorded Focus, recovery and growth activity over time. The aim is reflection—not judgement or a complete picture of everything you do.", note: "Local activity reporting foundation" },
-  { number: "05", symbol: "◇", name: "Accountability", category: "TRUSTED SUPPORT", title: "Invite support without giving up your privacy.", description: "Nūr is designed for deliberate, user-controlled sharing with someone you trust. The full two-person experience and its security still need verification.", note: "End-to-end workflow not yet verified" },
-  { number: "06", symbol: "☾", name: "Islamic Mode", category: "OPTIONAL · FAITH", title: "Make room for faith, if you choose.", description: "An optional space for faith-oriented intentions and carefully sourced Islamic content. Nūr is not a religious authority, and this mode is never required.", note: "Optional local settings and intention foundation" }
+  { number: "01", symbol: "◌", name: "Nūr Shield", category: "PROTECTION", layer: "protection", title: "Create stronger boundaries.", description: "Nūr's protection system is being developed to help limit access to selected websites and support more intentional use of your device.", note: "Protection foundation in development" },
+  { number: "02", symbol: "◎", name: "Focus", category: "INTENTION", layer: "regulation", title: "Give your attention somewhere meaningful.", description: "Set an intention, choose a session length and make time for the task in front of you. Focus sessions can retain their state and record completed activity.", note: "Focus foundation implemented; release flow to verify" },
+  { number: "03", symbol: "↺", name: "Reset & Recovery", category: "RECOVERY", layer: "regulation", title: "Begin again without shame.", description: "Use a recovery activity and, if you choose, reflect on whether it helped. You can skip the feedback; a difficult moment does not define you.", note: "Recovery activity and optional feedback foundation" },
+  { number: "04", symbol: "⌁", name: "Insights & Growth", category: "REFLECTION", layer: "development", title: "Notice what is helping you move forward.", description: "Review recorded Focus, recovery and growth activity over time. The aim is reflection—not judgement or a complete picture of everything you do.", note: "Local activity reporting foundation" },
+  { number: "05", symbol: "◇", name: "Accountability", category: "TRUSTED SUPPORT", layer: "additional", title: "Invite support without giving up your privacy.", description: "Nūr is designed for deliberate, user-controlled sharing with someone you trust. The full two-person experience and its security still need verification.", note: "End-to-end workflow not yet verified" },
+  { number: "06", symbol: "☾", name: "Islamic Mode", category: "OPTIONAL · FAITH", layer: "additional", title: "Make room for faith, if you choose.", description: "An optional space for faith-oriented intentions and carefully sourced Islamic content. Nūr is not a religious authority, and this mode is never required.", note: "Optional local settings and intention foundation" }
 ];
+
+const layers = [
+  { id: "protection", number: "01", title: "Protection", description: "Create boundaries that help protect your attention." },
+  { id: "regulation", number: "02", title: "Regulation", description: "Practise focus, pause when needed and return to your intentions." },
+  { id: "development", number: "03", title: "Development", description: "Reflect on your progress and build habits that support growth." }
+];
+
+const additionalFeatures = features.filter((feature) => feature.layer === "additional");
 ---
 <section id="features" class="features-section section" aria-labelledby="features-title">
   <div class="container">
@@ -16,21 +24,59 @@ const features = [
       <p>Nūr brings together tools for protection, focus, recovery and reflection. Use the parts that help you. Your progress remains yours to shape.</p>
     </header>
 
-    <div class="features-grid">
-      {features.map((feature) => (
+    <div class="feature-layers">
+      {layers.map((layer) => (
+        <section class="feature-layer" aria-labelledby={`layer-${layer.id}`}>
+          <header class="layer-heading">
+            <span class="layer-number">{layer.number}</span>
+            <div>
+              <h3 id={`layer-${layer.id}`}>{layer.title}</h3>
+              <p>{layer.description}</p>
+            </div>
+          </header>
+          <div class="features-grid">
+            {features.filter((feature) => feature.layer === layer.id).map((feature) => (
         <article class="feature-card glass-panel">
           <div class="feature-topline">
             <span class="feature-symbol" aria-hidden="true">{feature.symbol}</span>
             <span class="feature-number">{feature.number}</span>
           </div>
           <p class="feature-category">{feature.category}</p>
-          <h3>{feature.name}</h3>
-          <h4>{feature.title}</h4>
+          <h4 class="feature-name">{feature.name}</h4>
+          <h5>{feature.title}</h5>
           <p class="feature-description">{feature.description}</p>
           <p class="feature-note">{feature.note}</p>
         </article>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
+
+    <section class="additional-support" aria-labelledby="additional-support-title">
+      <header class="layer-heading">
+        <span class="layer-number">+</span>
+        <div>
+          <h3 id="additional-support-title">Additional support</h3>
+          <p>Optional ways to shape your Nūr experience.</p>
+        </div>
+      </header>
+      <div class="features-grid">
+        {additionalFeatures.map((feature) => (
+        <article class="feature-card glass-panel">
+          <div class="feature-topline">
+            <span class="feature-symbol" aria-hidden="true">{feature.symbol}</span>
+            <span class="feature-number">{feature.number}</span>
+          </div>
+          <p class="feature-category">{feature.category}</p>
+          <h4 class="feature-name">{feature.name}</h4>
+          <h5>{feature.title}</h5>
+          <p class="feature-description">{feature.description}</p>
+          <p class="feature-note">{feature.note}</p>
+        </article>
+        ))}
+      </div>
+    </section>
 
     <p class="feature-availability">Some Nūr features are still being developed and tested. Availability may vary during the closed alpha. We'll be clear about what is ready, what is limited and what is still on the way.</p>
   </div>
@@ -41,6 +87,16 @@ const features = [
     border-top: 1px solid var(--color-border);
     background: color-mix(in srgb, var(--color-surface) 30%, var(--color-bg));
   }
+  .feature-layers { display: grid; gap: 3.5rem; margin-top: 3rem; }
+  .feature-layer, .additional-support { min-width: 0; }
+  .layer-heading { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.5rem; }
+  .layer-number { display: grid; flex: 0 0 2.6rem; width: 2.6rem; height: 2.6rem; place-items: center; border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border)); border-radius: 50%; color: var(--color-accent); font-size: .75rem; font-weight: 700; }
+  .layer-heading h3 { margin: 0; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 400; }
+  .layer-heading p { margin: .35rem 0 0; color: var(--color-text-muted); font-size: .9rem; line-height: 1.6; }
+  .additional-support { margin-top: 3.5rem; padding-top: 2.5rem; border-top: 1px solid var(--color-border); }
+  .additional-support .features-grid { margin-top: 1.5rem; }
+  .feature-name { margin: 0; font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; line-height: 1.2; }
+  .feature-card h5 { margin: .75rem 0 .4rem; font-size: .91rem; font-weight: 650; line-height: 1.45; }
   .features-heading { max-width: 790px; }
   .features-heading h2 { margin: 1rem 0 1.1rem; font-size: clamp(2.35rem, 5vw, 4.15rem); }
   .features-heading > p:last-child { max-width: 650px; margin: 0; color: var(--color-text-muted); font-size: 1.02rem; }
@@ -64,6 +120,9 @@ const features = [
   .feature-availability { max-width: 820px; margin: 1.5rem 0 0; color: var(--color-text-muted); font-size: .8rem; line-height: 1.6; }
   @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 580px) {
+    .feature-layers { gap: 2.5rem; }
+    .additional-support { margin-top: 2.5rem; padding-top: 2rem; }
+    .layer-heading { gap: .75rem; }
     .features-grid { grid-template-columns: 1fr; gap: .8rem; margin-top: 2rem; }
     .feature-card { min-height: 0; padding: 1.3rem; }
     .feature-note { margin-top: .6rem; padding-top: .8rem; }
