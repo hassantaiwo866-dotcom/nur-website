@@ -90,3 +90,15 @@ Initial homepage sections, shared layout source and the standalone How Nūr Work
 The user's existing local Astro scaffold remains on their PC and has not been reconciled with this branch. Before merging or deploying, inspect local Git status, package files, Astro configuration, source files and tests. Preserve local work; do not reset or overwrite it.
 
 A successful production build and browser review are required before describing the website as working.
+
+
+## 17 December 2026 — Homepage feature layers
+
+- Grouped the existing six feature cards into Protection, Regulation and Development.
+- Kept Accountability and optional Islamic Mode in a separate Additional support group.
+- Preserved the existing feature descriptions and availability/evidence notes.
+- Preserved the closed-alpha availability caveat.
+- Updated `docs/FEATURES_SECTION_SPEC.md` to record the grouping.
+- No app functionality, authentication, tracking or data collection was added.
+- Changes are on `feature/homepage-feature-layers`, separate from the existing website design branch.
+- Local Astro build and browser/device verification remain pending; GitHub source changes are not yet merged.
