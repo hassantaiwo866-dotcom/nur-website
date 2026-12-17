@@ -65,3 +65,20 @@ Relevant source and tests:
 - Insights service and local activity reporting implementation.
 
 This is a website content/implementation review, not a claim that app CI or tests were run in this task.
+
+
+## 2026-12-17 — Feature layers refinement
+
+The six feature cards are now grouped into three product layers:
+- Protection: Nūr Shield.
+- Regulation: Focus and Reset & Recovery.
+- Development: Insights & Growth.
+
+Accountability and optional Islamic Mode remain under a separate “Additional support” grouping. This avoids forcing cross-cutting support features into a product layer.
+
+The refinement changes presentation and grouping only. It preserves the six feature descriptions, evidence/availability notes and the closed-alpha availability caveat. It does not change app functionality or feature maturity.
+
+- [x] Three product layers represented in the feature overview.
+- [x] Accountability and optional Islamic Mode retained separately.
+- [x] No new feature claims or data collection introduced.
+- [ ] Astro build and browser/device review on the integrated local project.
