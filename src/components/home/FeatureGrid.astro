@@ -1,71 +1,616 @@
+
 ---
 const features = [
-  { number: "01", symbol: "◌", name: "Nūr Shield", category: "PROTECTION", title: "Create stronger boundaries.", description: "Nūr's protection system is being developed to help limit access to selected websites and support more intentional use of your device.", note: "Protection foundation in development" },
-  { number: "02", symbol: "◎", name: "Focus", category: "INTENTION", title: "Give your attention somewhere meaningful.", description: "Set an intention, choose a session length and make time for the task in front of you. Focus sessions can retain their state and record completed activity.", note: "Focus foundation implemented; release flow to verify" },
-  { number: "03", symbol: "↺", name: "Reset & Recovery", category: "RECOVERY", title: "Begin again without shame.", description: "Use a recovery activity and, if you choose, reflect on whether it helped. You can skip the feedback; a difficult moment does not define you.", note: "Recovery activity and optional feedback foundation" },
-  { number: "04", symbol: "⌁", name: "Insights & Growth", category: "REFLECTION", title: "Notice what is helping you move forward.", description: "Review recorded Focus, recovery and growth activity over time. The aim is reflection—not judgement or a complete picture of everything you do.", note: "Local activity reporting foundation" },
-  { number: "05", symbol: "◇", name: "Accountability", category: "TRUSTED SUPPORT", title: "Invite support without giving up your privacy.", description: "Nūr is designed for deliberate, user-controlled sharing with someone you trust. The full two-person experience and its security still need verification.", note: "End-to-end workflow not yet verified" },
-  { number: "06", symbol: "☾", name: "Islamic Mode", category: "OPTIONAL · FAITH", title: "Make room for faith, if you choose.", description: "An optional space for faith-oriented intentions and carefully sourced Islamic content. Nūr is not a religious authority, and this mode is never required.", note: "Optional local settings and intention foundation" }
+  { number: "01", symbol: "◌", name: "Nūr Shield", layer: "Protection", category: "PROTECTION", title: "Create stronger boundaries.", description: "Nūr's protection system is being developed to help limit access to selected websites and support more intentional use of your device.", note: "Protection foundation in development", art: "shield" },
+  { number: "02", symbol: "◎", name: "Focus", layer: "Regulation", category: "INTENTION", title: "Give your attention somewhere meaningful.", description: "Set an intention, choose a session length and make time for the task in front of you. Focus sessions can retain their state and record completed activity.", note: "Focus foundation implemented; release flow to verify", art: "focus" },
+  { number: "03", symbol: "↺", name: "Reset & Recovery", layer: "Regulation", category: "RECOVERY", title: "Begin again without shame.", description: "Use a recovery activity and, if you choose, reflect on whether it helped. You can skip the feedback; a difficult moment does not define you.", note: "Recovery activity and optional feedback foundation", art: "reset" },
+  { number: "04", symbol: "⌁", name: "Insights & Growth", layer: "Development", category: "REFLECTION", title: "Notice what is helping you move forward.", description: "Review recorded Focus, recovery and growth activity over time. The aim is reflection—not judgement or a complete picture of everything you do.", note: "Local activity reporting foundation", art: "growth" },
+  { number: "05", symbol: "◇", name: "Accountability", layer: "Additional support", category: "TRUSTED SUPPORT", title: "Invite support without giving up your privacy.", description: "Nūr is designed for deliberate, user-controlled sharing with someone you trust. The full two-person experience and its security still need verification.", note: "End-to-end workflow not yet verified", art: "support" },
+  { number: "06", symbol: "☾", name: "Islamic Mode", layer: "Additional support", category: "OPTIONAL · FAITH", title: "Make room for faith, if you choose.", description: "An optional space for faith-oriented intentions and carefully sourced Islamic content. Nūr is not a religious authority, and this mode is never required.", note: "Optional local settings and intention foundation", art: "faith" }
+];
+const featureLayers = [
+  {
+    id: "protection",
+    number: "01",
+    title: "Protection",
+    description: "Create boundaries that help make intentional choices easier."
+  },
+  {
+    id: "regulation",
+    number: "02",
+    title: "Regulation",
+    description: "Pause, direct your attention and return to your intentions."
+  },
+  {
+    id: "development",
+    number: "03",
+    title: "Development",
+    description: "Reflect on your activity and build habits that support growth."
+  },
+  {
+    id: "support",
+    number: "04",
+    title: "Additional support",
+    description: "Optional tools for trusted support and personal faith."
+  }
 ];
 ---
+
 <section id="features" class="features-section section" aria-labelledby="features-title">
   <div class="container">
+
     <header class="features-heading">
       <p class="eyebrow">ONE SYSTEM. DIFFERENT KINDS OF SUPPORT.</p>
-      <h2 id="features-title" class="display-heading">The tools to protect your attention—and build beyond it.</h2>
-      <p>Nūr brings together tools for protection, focus, recovery and reflection. Use the parts that help you. Your progress remains yours to shape.</p>
+
+      <h2 id="features-title" class="display-heading">
+        The tools to protect your attention—and build beyond it.
+      </h2>
+
+      <p>
+        Nūr brings together tools for protection, focus, recovery and
+        reflection. Use the parts that help you. Your progress remains
+        yours to shape.
+      </p>
     </header>
 
-    <div class="features-grid">
-      {features.map((feature) => (
+    <div class="feature-groups">
+      {featureLayers.map((layer) => (
+        <section
+          class={`feature-layer feature-layer--${layer.id}`}
+          aria-labelledby={`feature-layer-${layer.id}`}
+        >
+          <header class="feature-layer-heading">
+            <span class="feature-layer-number">{layer.number}</span>
+            <div>
+              <h3 id={`feature-layer-${layer.id}`}>{layer.title}</h3>
+              <p>{layer.description}</p>
+            </div>
+          </header>
+
+          <div class="features-grid">
+            {features.filter((feature) => feature.layer === layer.title).map((feature) => (
         <article class="feature-card glass-panel">
-          <div class="feature-topline">
-            <span class="feature-symbol" aria-hidden="true">{feature.symbol}</span>
-            <span class="feature-number">{feature.number}</span>
+
+          <div class="feature-art" data-art={feature.art} aria-hidden="true">
+            <div class="art-glow"></div>
+
+            {feature.art === "shield" && (
+              <div class="art-shield">
+                <span></span>
+              </div>
+            )}
+
+            {feature.art === "focus" && (
+              <div class="art-focus">
+                <span class="focus-ring focus-ring--outer"></span>
+                <span class="focus-ring focus-ring--inner"></span>
+                <span class="focus-core"></span>
+              </div>
+            )}
+
+            {feature.art === "reset" && (
+              <div class="art-reset">
+                <span class="reset-ring"></span>
+                <span class="reset-arrow">↻</span>
+              </div>
+            )}
+
+            {feature.art === "growth" && (
+              <div class="art-growth">
+                <span></span><span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+            )}
+
+            {feature.art === "support" && (
+              <div class="art-support">
+                <span class="support-person support-person--one"></span>
+                <span class="support-person support-person--two"></span>
+                <span class="support-link"></span>
+              </div>
+            )}
+
+            {feature.art === "faith" && (
+              <div class="art-faith">
+                <span class="faith-crescent"></span>
+                <span class="faith-star">✦</span>
+              </div>
+            )}
+
+            <span class="art-label">{feature.category}</span>
           </div>
-          <p class="feature-category">{feature.category}</p>
-          <h3>{feature.name}</h3>
-          <h4>{feature.title}</h4>
-          <p class="feature-description">{feature.description}</p>
-          <p class="feature-note">{feature.note}</p>
+
+          <div class="feature-content">
+            <div class="feature-topline">
+              <span class="feature-symbol" aria-hidden="true">
+                {feature.symbol}
+              </span>
+              <span class="feature-number">{feature.number}</span>
+            </div>
+
+            <p class="feature-category">{feature.category}</p>
+
+            <h4>{feature.name}</h4>
+
+            <h5>{feature.title}</h5>
+
+            <p class="feature-description">{feature.description}</p>
+
+            <p class="feature-note">{feature.note}</p>
+          </div>
+
         </article>
+            ))}
+          </div>
+        </section>
       ))}
     </div>
 
-    <p class="feature-availability">Some Nūr features are still being developed and tested. Availability may vary during the closed alpha. We'll be clear about what is ready, what is limited and what is still on the way.</p>
+    <p class="feature-availability">
+      Some Nūr features are still being developed and tested. Availability
+      may vary during the closed alpha. We'll be clear about what is ready,
+      what is limited and what is still on the way.
+    </p>
+
   </div>
 </section>
 
 <style>
   .features-section {
+    position: relative;
+    overflow: hidden;
     border-top: 1px solid var(--color-border);
-    background: color-mix(in srgb, var(--color-surface) 30%, var(--color-bg));
+    background:
+      radial-gradient(ellipse at 50% 0%, rgb(35 112 73 / 10%), transparent 48%),
+      color-mix(in srgb, var(--color-surface) 30%, var(--color-bg));
   }
-  .features-heading { max-width: 790px; }
-  .features-heading h2 { margin: 1rem 0 1.1rem; font-size: clamp(2.35rem, 5vw, 4.15rem); }
-  .features-heading > p:last-child { max-width: 650px; margin: 0; color: var(--color-text-muted); font-size: 1.02rem; }
-  .features-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.75rem; }
-  .feature-card {
+
+  .features-heading {
+    max-width: 790px;
+  }
+
+  .features-heading h2 {
+    max-width: 760px;
+    margin: 1rem 0 1.1rem;
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+    line-height: 1.08;
+  }
+
+  .features-heading > p:last-child {
+    max-width: 650px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  /* FEATURE LAYERS */
+
+  .feature-groups {
+    display: grid;
+    gap: 3.25rem;
+    margin-top: 2.75rem;
+  }
+
+  .feature-layer {
+    min-width: 0;
+  }
+
+  .feature-layer--support {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .feature-layer-heading {
     display: flex;
-    min-height: 330px;
+    align-items: flex-start;
+    gap: 1.1rem;
+    max-width: 760px;
+    margin-bottom: 1.25rem;
+  }
+
+  .feature-layer-number {
+    flex: 0 0 auto;
+    padding-top: .35rem;
+    color: var(--color-accent);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+  }
+
+  .feature-layer-heading h3 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .feature-layer-heading p {
+    max-width: 620px;
+    margin: .5rem 0 0;
+    color: var(--color-text-muted);
+    font-size: .9rem;
+    line-height: 1.65;
+  }
+  /* FEATURE GRID */
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    gap: 1rem;
+    margin-top: 1.5rem;
+  }
+
+  .feature-card {
+    position: relative;
+    display: flex;
+    min-width: 0;
+    min-height: 520px;
     flex-direction: column;
-    padding: 1.5rem;
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-border) 82%, transparent);
     border-radius: var(--radius-card);
     background: var(--color-surface);
+    transition: border-color .25s ease, transform .25s ease, box-shadow .25s ease;
   }
-  .feature-topline { display: flex; align-items: center; justify-content: space-between; }
-  .feature-symbol { display: grid; width: 2.8rem; aspect-ratio: 1; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; color: var(--color-accent); font-size: 1.45rem; }
-  .feature-number { color: var(--color-text-muted); font-size: .7rem; letter-spacing: .12em; }
-  .feature-category { margin: 1.45rem 0 .45rem; color: var(--color-accent); font-size: .66rem; font-weight: 700; letter-spacing: .15em; }
-  .feature-card h3 { margin: 0; font-family: var(--font-display); font-size: 1.65rem; font-weight: 400; line-height: 1.2; }
-  .feature-card h4 { margin: .8rem 0 .35rem; font-size: .91rem; font-weight: 650; }
-  .feature-description { margin: 0; color: var(--color-text-muted); font-size: .84rem; line-height: 1.65; }
-  .feature-note { margin: auto 0 0; padding-top: 1.2rem; color: var(--color-text-muted); font-size: .7rem; line-height: 1.45; }
-  .feature-availability { max-width: 820px; margin: 1.5rem 0 0; color: var(--color-text-muted); font-size: .8rem; line-height: 1.6; }
-  @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+  /* VISUAL AREA */
+
+  .feature-art {
+    position: relative;
+    display: grid;
+    min-height: 185px;
+    overflow: hidden;
+    place-items: center;
+    isolation: isolate;
+    border-bottom: 1px solid rgb(101 217 160 / 12%);
+    background:
+      radial-gradient(ellipse at 50% 65%, rgb(34 119 75 / 27%), transparent 65%),
+      linear-gradient(145deg, rgb(101 217 160 / 5%), transparent);
+  }
+
+  .art-glow {
+    position: absolute;
+    z-index: -1;
+    width: 150px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(101 217 160 / 15%);
+    filter: blur(45px);
+  }
+
+  .art-label {
+    position: absolute;
+    right: 1rem;
+    bottom: .85rem;
+    color: var(--color-text-muted);
+    font-size: .53rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+    opacity: .7;
+  }
+
+  /* SHIELD */
+
+  .art-shield {
+    position: relative;
+    display: grid;
+    width: 82px;
+    height: 96px;
+    place-items: center;
+    border: 1px solid rgb(101 217 160 / 55%);
+    border-radius: 44% 44% 48% 48% / 28% 28% 65% 65%;
+    background: linear-gradient(145deg, rgb(101 217 160 / 18%), rgb(101 217 160 / 3%));
+    box-shadow: 0 0 35px rgb(101 217 160 / 15%), inset 0 0 25px rgb(101 217 160 / 8%);
+    transform: rotate(0deg);
+  }
+
+  .art-shield span {
+    width: 28px;
+    height: 42px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50% 50% 45% 45%;
+    opacity: .8;
+  }
+
+  /* FOCUS */
+
+  .art-focus {
+    position: relative;
+    display: grid;
+    width: 130px;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .focus-ring {
+    position: absolute;
+    border: 1px solid rgb(101 217 160 / 35%);
+    border-radius: 50%;
+  }
+
+  .focus-ring--outer { inset: 0; }
+  .focus-ring--inner { inset: 24px; border-color: rgb(101 217 160 / 65%); }
+
+  .focus-core {
+    width: 24px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 30px 12px rgb(101 217 160 / 25%);
+  }
+
+  /* RESET */
+
+  .art-reset {
+    position: relative;
+    display: grid;
+    width: 105px;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .reset-ring {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgb(101 217 160 / 50%);
+    border-right-color: transparent;
+    border-radius: 50%;
+    box-shadow: 0 0 25px rgb(101 217 160 / 9%);
+  }
+
+  .reset-arrow {
+    color: var(--color-accent);
+    font-size: 3.5rem;
+    line-height: 1;
+  }
+
+  /* GROWTH */
+
+  .art-growth {
+    display: flex;
+    height: 100px;
+    align-items: end;
+    gap: 9px;
+    padding-bottom: 3px;
+  }
+
+  .art-growth span {
+    width: 11px;
+    border: 1px solid rgb(101 217 160 / 55%);
+    border-radius: 8px 8px 2px 2px;
+    background: linear-gradient(to top, rgb(101 217 160 / 8%), rgb(101 217 160 / 42%));
+    box-shadow: 0 0 15px rgb(101 217 160 / 7%);
+  }
+
+  .art-growth span:nth-child(1) { height: 22%; }
+  .art-growth span:nth-child(2) { height: 36%; }
+  .art-growth span:nth-child(3) { height: 30%; }
+  .art-growth span:nth-child(4) { height: 54%; }
+  .art-growth span:nth-child(5) { height: 66%; }
+  .art-growth span:nth-child(6) { height: 61%; }
+  .art-growth span:nth-child(7) { height: 88%; }
+
+  /* ACCOUNTABILITY */
+
+  .art-support {
+    position: relative;
+    display: flex;
+    width: 150px;
+    height: 100px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .support-person {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--color-accent);
+    border-radius: 50%;
+    background: radial-gradient(circle at 50% 38%, rgb(101 217 160 / 32%), rgb(101 217 160 / 5%));
+    box-shadow: 0 0 25px rgb(101 217 160 / 12%);
+  }
+
+  .support-person::after {
+    position: absolute;
+    right: -3px;
+    bottom: -16px;
+    left: -3px;
+    height: 23px;
+    border: 1px solid rgb(101 217 160 / 55%);
+    border-radius: 25px 25px 12px 12px;
+    background: rgb(101 217 160 / 10%);
+    content: "";
+  }
+
+  .support-link {
+    position: absolute;
+    top: 50%;
+    right: 35%;
+    left: 35%;
+    height: 1px;
+    background: var(--color-accent);
+    box-shadow: 0 0 12px var(--color-accent);
+  }
+
+  /* FAITH */
+
+  .art-faith {
+    position: relative;
+    display: grid;
+    width: 110px;
+    aspect-ratio: 1;
+    place-items: center;
+  }
+
+  .faith-crescent {
+    width: 75px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-accent);
+    box-shadow: 0 0 35px rgb(101 217 160 / 25%);
+  }
+
+  .faith-crescent::after {
+    position: absolute;
+    top: 3px;
+    left: 32px;
+    width: 75px;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-surface);
+    content: "";
+  }
+
+  .faith-star {
+    position: absolute;
+    top: 5px;
+    right: 0;
+    color: var(--color-accent);
+    font-size: 1.1rem;
+  }
+
+  /* TEXT CONTENT */
+
+  .feature-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    padding: 1.4rem 1.5rem 1.5rem;
+  }
+
+  .feature-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .feature-symbol {
+    display: grid;
+    width: 2.5rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(101 217 160 / 30%);
+    border-radius: 50%;
+    background: rgb(101 217 160 / 6%);
+    color: var(--color-accent);
+    font-size: 1.25rem;
+  }
+
+  .feature-number {
+    color: var(--color-text-muted);
+    font-size: .7rem;
+    letter-spacing: .12em;
+  }
+
+  .feature-category {
+    margin: 1.1rem 0 .45rem;
+    color: var(--color-accent);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .15em;
+  }
+
+  .feature-card h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.65rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .feature-card h5 {
+    margin: .75rem 0 .4rem;
+    font-size: .91rem;
+    font-weight: 650;
+    line-height: 1.45;
+  }
+
+  .feature-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .9rem;
+    line-height: 1.7;
+  }
+
+  .feature-note {
+    margin: auto 0 0;
+    padding-top: 1.1rem;
+    color: var(--color-text-muted);
+    font-size: .72rem;
+    line-height: 1.5;
+  }
+
+  .feature-availability {
+    max-width: 820px;
+    margin: 1.6rem 0 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--color-accent);
+    color: var(--color-text-muted);
+    font-size: .8rem;
+    line-height: 1.7;
+  }
+
+  /* INTERACTION */
+
+  @media (hover: hover) and (pointer: fine) {
+    .feature-card:hover {
+      border-color: rgb(101 217 160 / 42%);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgb(0 0 0 / 13%);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .feature-card {
+      transition: none;
+    }
+  }
+
+  /* TABLET */
+
+  @media (max-width: 900px) {
+    .features-grid {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+    }
+
+    .feature-card {
+      min-height: 500px;
+    }
+  }
+
+  /* MOBILE */
+
   @media (max-width: 580px) {
-    .features-grid { grid-template-columns: 1fr; gap: .8rem; margin-top: 2rem; }
-    .feature-card { min-height: 0; padding: 1.3rem; }
-    .feature-note { margin-top: .6rem; padding-top: .8rem; }
+    .features-grid {
+      grid-template-columns: 1fr;
+      gap: .8rem;
+      margin-top: 1.25rem;
+    }
+
+    .feature-card {
+      min-height: 0;
+    }
+
+    .feature-art {
+      min-height: 165px;
+    }
+
+    .feature-content {
+      padding: 1.25rem;
+    }
+
+    .feature-card h4 {
+      font-size: 1.6rem;
+    }
+
+    .feature-note {
+      margin-top: .6rem;
+      padding-top: .9rem;
+    }
   }
 </style>

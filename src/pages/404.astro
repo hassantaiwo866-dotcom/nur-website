@@ -1,0 +1,22 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Page not found — Nūr" description="The page you requested could not be found.">
+  <section class="section">
+    <div class="container not-found">
+      <p class="eyebrow">PAGE NOT FOUND</p>
+      <h1 class="display-heading">This page isn’t here.</h1>
+      <p class="muted">The link may be out of date, or the page may have moved.</p>
+      <div class="actions">
+        <a class="button" href="/">Go to the homepage</a>
+        <a class="button button--secondary" href="/how-it-works/">How Nūr works</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .not-found { max-width: 720px; padding-block: 2rem 1rem; }
+  .not-found h1 { margin: 1rem 0; font-size: clamp(2.4rem, 6vw, 4.2rem); }
+  .not-found p { max-width: 560px; }
+  .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 2rem; }
+</style>

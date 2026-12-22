@@ -1,3 +1,4 @@
+
 ---
 const limits = [
   { number: "01", title: "Protection has technical limits", category: "NŪR SHIELD", text: "Filtering depends on your device, operating system, browser, network and supported traffic. Some routes or content may not be covered. Nūr cannot promise perfect or impossible-to-bypass blocking." },
@@ -8,12 +9,20 @@ const limits = [
   { number: "06", title: "Technology cannot replace human support", category: "AI & REAL LIFE", text: "Any AI suggestions, if introduced, may be inaccurate or unsuitable and should never be treated as a final authority. Nūr cannot replace trusted relationships, qualified professional care or emergency help." }
 ];
 ---
+
 <section id="limits" class="limits-section section" aria-labelledby="limits-title">
   <div class="container">
     <header class="limits-heading">
       <p class="eyebrow">HONEST BY DESIGN</p>
-      <h2 id="limits-title" class="display-heading">Nūr can support your choices. It cannot make them for you.</h2>
-      <p>Nūr is designed to help you protect your attention, pause before acting, recover after difficult moments and build more intentional routines. It can offer structure and support—but it cannot guarantee outcomes or take the place of your own judgement.</p>
+      <h2 id="limits-title" class="display-heading">
+        Nūr can support your choices. It cannot make them for you.
+      </h2>
+      <p>
+        Nūr is designed to help you protect your attention, pause before acting,
+        recover after difficult moments and build more intentional routines.
+        It can offer structure and support—but it cannot guarantee outcomes or
+        take the place of your own judgement.
+      </p>
     </header>
 
     <div class="limits-grid">
@@ -23,48 +32,284 @@ const limits = [
             <span class="limit-number">{limit.number}</span>
             <span class="limit-category">{limit.category}</span>
           </div>
-          <h3>{limit.title}</h3>
-          <p>{limit.text}</p>
+
+          <div class="limit-content">
+            <h3>{limit.title}</h3>
+            <p>{limit.text}</p>
+          </div>
+
+          <span class="limit-accent" aria-hidden="true"></span>
         </article>
       ))}
     </div>
 
     <aside class="support-note" aria-label="When you need more support">
-      <div>
+      <div class="support-copy">
         <p class="eyebrow">WHEN YOU NEED MORE SUPPORT</p>
         <h3>You do not have to handle everything through an app.</h3>
-        <p>If you feel unsafe, are in immediate danger or need support beyond what Nūr can provide, contact a trusted person, a qualified professional or local emergency services.</p>
+        <p>
+          If you feel unsafe, are in immediate danger or need support beyond
+          what Nūr can provide, contact a trusted person, a qualified
+          professional or local emergency services.
+        </p>
       </div>
-      <span class="support-symbol" aria-hidden="true">↗</span>
+
+      <span class="support-symbol" aria-hidden="true">
+        <span>↗</span>
+      </span>
     </aside>
 
-    <p class="limits-footnote">These boundaries describe the product's intended role. Technical coverage and feature availability must be checked against each release; a design or source-code review is not a guarantee of real-world performance.</p>
+    <p class="limits-footnote">
+      These boundaries describe the product's intended role. Technical
+      coverage and feature availability must be checked against each release;
+      a design or source-code review is not a guarantee of real-world performance.
+    </p>
   </div>
 </section>
 
 <style>
-  .limits-section { border-top: 1px solid var(--color-border); background: color-mix(in srgb, var(--color-surface) 26%, var(--color-bg)); }
-  .limits-heading { max-width: 850px; }
-  .limits-heading h2 { margin: 1rem 0 1.1rem; font-size: clamp(2.35rem, 5vw, 4.15rem); }
-  .limits-heading > p:last-child { max-width: 720px; margin: 0; color: var(--color-text-muted); font-size: 1rem; line-height: 1.75; }
-  .limits-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; margin-top: 3rem; }
-  .limit-card { min-height: 220px; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-surface); }
-  .limit-topline { display: flex; align-items: center; justify-content: space-between; gap: .8rem; }
-  .limit-number { color: var(--color-accent); font-size: .72rem; font-weight: 700; letter-spacing: .12em; }
-  .limit-category { color: var(--color-text-muted); font-size: .62rem; font-weight: 700; letter-spacing: .12em; text-align: right; }
-  .limit-card h3 { max-width: 420px; margin: 1.5rem 0 .65rem; font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; line-height: 1.2; }
-  .limit-card p { margin: 0; color: var(--color-text-muted); font-size: .86rem; line-height: 1.7; }
-  .support-note { display: flex; align-items: center; justify-content: space-between; gap: 2rem; margin-top: 1.2rem; padding: clamp(1.4rem, 4vw, 2.4rem); border: 1px solid var(--color-border); border-radius: var(--radius-card); background: var(--color-bg); }
-  .support-note > div { max-width: 680px; }
-  .support-note h3 { margin: .7rem 0 .5rem; font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 400; line-height: 1.2; }
-  .support-note > div > p:last-child { margin: 0; color: var(--color-text-muted); font-size: .88rem; line-height: 1.7; }
-  .support-symbol { display: grid; width: 3rem; aspect-ratio: 1; flex: 0 0 auto; place-items: center; border: 1px solid var(--color-border); border-radius: 50%; color: var(--color-accent); font-size: 1.4rem; }
-  .limits-footnote { max-width: 850px; margin: 1.5rem 0 0; color: var(--color-text-muted); font-size: .75rem; line-height: 1.65; }
+  .limits-section {
+    position: relative;
+    overflow: hidden;
+    border-top: 1px solid var(--color-border);
+    background:
+      radial-gradient(
+        ellipse at 85% 10%,
+        color-mix(in srgb, var(--color-accent) 5%, transparent),
+        transparent 42%
+      ),
+      color-mix(in srgb, var(--color-surface) 26%, var(--color-bg));
+  }
+
+  .limits-heading {
+    max-width: 850px;
+  }
+
+  .limits-heading h2 {
+    max-width: 820px;
+    margin: 1rem 0 1.1rem;
+    font-size: clamp(2.35rem, 5vw, 4.15rem);
+  }
+
+  .limits-heading > p:last-child {
+    max-width: 720px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1.75;
+  }
+
+  .limits-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .limit-card {
+    position: relative;
+    display: flex;
+    min-height: 230px;
+    flex-direction: column;
+    overflow: hidden;
+    padding: 1.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background:
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--color-accent) 4%, var(--color-surface)),
+        var(--color-surface) 65%
+      );
+    transition:
+      border-color .25s ease,
+      transform .25s ease,
+      background-color .25s ease;
+  }
+
+  .limit-card:nth-child(2),
+  .limit-card:nth-child(5) {
+    background:
+      linear-gradient(
+        145deg,
+        color-mix(in srgb, var(--color-surface-elevated) 75%, var(--color-bg)),
+        var(--color-surface) 85%
+      );
+  }
+
+  .limit-topline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: .8rem;
+  }
+
+  .limit-number {
+    color: var(--color-accent);
+    font-size: .8rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+  }
+
+  .limit-category {
+    max-width: 70%;
+    padding: .4rem .65rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-align: right;
+  }
+
+  .limit-content {
+    flex: 1;
+  }
+
+  .limit-card h3 {
+    max-width: 420px;
+    margin: 1.6rem 0 .7rem;
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .limit-card p {
+    max-width: 540px;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .86rem;
+    line-height: 1.75;
+  }
+
+  .limit-accent {
+    width: 2.5rem;
+    height: 2px;
+    margin-top: 1.4rem;
+    border-radius: 2px;
+    background: var(--color-accent);
+    opacity: .65;
+  }
+
+  .support-note {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: 1.2rem;
+    padding: clamp(1.5rem, 4vw, 2.7rem);
+    overflow: hidden;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 25%, var(--color-border));
+    border-radius: var(--radius-card);
+    background:
+      radial-gradient(
+        circle at 90% 50%,
+        color-mix(in srgb, var(--color-accent) 11%, transparent),
+        transparent 34%
+      ),
+      var(--color-surface-elevated, var(--color-surface));
+  }
+
+  .support-copy {
+    position: relative;
+    z-index: 1;
+    max-width: 680px;
+  }
+
+  .support-note h3 {
+    margin: .7rem 0 .6rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.7rem, 3vw, 2.35rem);
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .support-note .support-copy > p:last-child {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .9rem;
+    line-height: 1.75;
+  }
+
+  .support-symbol {
+    display: grid;
+    width: 4rem;
+    aspect-ratio: 1;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-size: 1.7rem;
+    background: color-mix(in srgb, var(--color-accent) 8%, transparent);
+  }
+
+  .support-symbol span {
+    transform: translate(1px, -1px);
+  }
+
+  .limits-footnote {
+    max-width: 850px;
+    margin: 1.5rem 0 0;
+    color: var(--color-text-muted);
+    font-size: .75rem;
+    line-height: 1.7;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .limit-card:hover {
+      transform: translateY(-3px);
+      border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-border));
+    }
+  }
+
   @media (max-width: 680px) {
-    .limits-grid { grid-template-columns: 1fr; gap: .8rem; margin-top: 2rem; }
-    .limit-card { min-height: 0; padding: 1.25rem; }
-    .limit-card h3 { margin-top: 1rem; }
-    .support-note { gap: 1rem; }
-    .support-symbol { width: 2.5rem; }
+    .limits-grid {
+      grid-template-columns: 1fr;
+      gap: .8rem;
+      margin-top: 2rem;
+    }
+
+    .limit-card {
+      min-height: 0;
+      padding: 1.3rem;
+    }
+
+    .limit-card h3 {
+      margin-top: 1.2rem;
+    }
+
+    .support-note {
+      gap: 1rem;
+      padding: 1.4rem;
+    }
+
+    .support-symbol {
+      width: 2.8rem;
+      font-size: 1.3rem;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .limit-topline {
+      align-items: flex-start;
+    }
+
+    .limit-category {
+      font-size: .55rem;
+    }
+
+    .support-note {
+      align-items: flex-start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .limit-card {
+      transition: none;
+    }
   }
 </style>

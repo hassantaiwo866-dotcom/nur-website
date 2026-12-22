@@ -9,13 +9,13 @@ const links = [
 ---
 <header class="site-header">
   <div class="container header-inner">
-    <a class="wordmark" href="/" aria-label="Nūr home">nūr<span>.</span></a>
+    <a class="wordmark" href="/" aria-label="Nūr home">Nūr<span>.</span></a>
 
     <nav class="desktop-nav" aria-label="Main navigation">
       {links.map((link) => <a href={link.href}>{link.label}</a>)}
     </nav>
 
-    <a class="header-cta" href="/how-it-works/">Discover Nūr <span aria-hidden="true">↗</span></a>
+    <a class="header-cta" href="/how-it-works/">Discover Nūr <span aria-hidden="true">→</span></a>
 
     <details class="mobile-menu">
       <summary aria-label="Open navigation menu">
@@ -23,7 +23,7 @@ const links = [
       </summary>
       <nav aria-label="Mobile navigation">
         {links.map((link) => <a href={link.href}>{link.label}</a>)}
-        <a class="mobile-cta" href="#how-it-works">Discover Nūr <span aria-hidden="true">↗</span></a>
+        <a class="mobile-cta" href="/how-it-works/">Discover Nūr <span aria-hidden="true">→</span></a>
       </nav>
     </details>
   </div>

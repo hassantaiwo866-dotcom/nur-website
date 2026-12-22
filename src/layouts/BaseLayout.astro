@@ -1,3 +1,4 @@
+
 ---
 import SiteHeader from "../components/layout/SiteHeader.astro";
 import "../styles/global.css";
@@ -9,9 +10,13 @@ interface Props {
 
 const {
   title = "Nūr — Build the person you want to become",
-  description = "Protect your attention. Strengthen self-control. Recover, rebuild and grow."
+  description = "Protect your attention. Strengthen self-control. Recover, rebuild and grow.",
 } = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
+const socialImage = Astro.site ? new URL('/images/nur-hero-orbital.webp', Astro.site).toString() : undefined;
 ---
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -20,86 +25,311 @@ const {
     <meta name="theme-color" content="#03140F" />
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark light" />
+    <meta name="robots" content="index,follow" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Nūr" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {socialImage && <meta property="og:image" content={socialImage} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    {socialImage && <meta name="twitter:image" content={socialImage} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
   </head>
+
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+
     <SiteHeader />
+
     <main id="main">
       <slot />
     </main>
+
     <footer class="site-footer">
       <div class="container">
         <div class="footer-main">
           <div class="footer-brand-block">
-            <a class="footer-brand" href="/" aria-label="Nūr home">nūr<span>.</span></a>
+            <a class="footer-brand" href="/" aria-label="Nūr home">
+              Nūr<span>.</span>
+            </a>
+
             <p>Build the person you want to become.</p>
+
             <small>Self-control. Protection. Recovery. Growth.</small>
           </div>
+
           <nav class="footer-group" aria-label="Explore Nūr">
             <h2>Explore</h2>
             <a href="/how-it-works/">How Nūr works</a>
             <a href="/#features">Features</a>
             <a href="/#about">About Nūr</a>
           </nav>
+
           <nav class="footer-group" aria-label="Trust and information">
             <h2>Trust</h2>
             <a href="/#privacy">Privacy &amp; Trust</a>
             <a href="/#limits">What Nūr cannot do</a>
             <a href="/#faq">Frequently asked questions</a>
           </nav>
+
           <div class="footer-group footer-status">
             <h2>Availability</h2>
-            <span class="footer-status-label"><i aria-hidden="true"></i> In development</span>
+
+            <span class="footer-status-label">
+              <i aria-hidden="true"></i>
+              In development
+            </span>
+
             <a href="/#alpha-status">Closed-alpha status</a>
           </div>
         </div>
+
         <div class="footer-bottom">
-          <small>© {new Date().getFullYear()} Nūr. Built for intentional growth.</small>
+          <small>
+            © {new Date().getFullYear()} Nūr. Built for intentional growth.
+          </small>
+
           <a href="#main">Back to top ↑</a>
         </div>
       </div>
     </footer>
+
+    <script>
+      // NUR_SECTION_REVEAL_V1
+      const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+
+      const revealTargets = document.querySelectorAll(
+        "#main > section:not(.hero)"
+      );
+
+      if (
+        !reduceMotion &&
+        "IntersectionObserver" in window &&
+        revealTargets.length
+      ) {
+        const observer = new IntersectionObserver(
+          (entries, currentObserver) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                currentObserver.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: "0px 0px -36px 0px"
+          }
+        );
+
+        revealTargets.forEach((section) => {
+          section.setAttribute("data-reveal", "");
+          observer.observe(section);
+        });
+
+        document.documentElement.classList.add("motion-ready");
+      }
+    </script>
   </body>
 </html>
 
 <style>
   .site-footer {
-    padding: 3.5rem 0 1.4rem;
+    position: relative;
+    overflow: hidden;
+    padding: 4rem 0 1.5rem;
     border-top: 1px solid var(--color-border);
-    background: var(--color-bg);
+    background:
+      radial-gradient(
+        ellipse at 10% 0%,
+        rgb(101 217 160 / 5%),
+        transparent 45%
+      ),
+      var(--color-bg);
   }
+
   .footer-main {
     display: grid;
-    grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(130px, .7fr));
-    gap: 2rem;
-    padding-bottom: 2.8rem;
+    grid-template-columns:
+      minmax(220px, 1.4fr)
+      repeat(3, minmax(130px, .7fr));
+    gap: clamp(1.5rem, 4vw, 3rem);
+    padding-bottom: 3rem;
   }
-  .footer-brand-block { max-width: 270px; }
+
+  .footer-brand-block {
+    max-width: 290px;
+  }
+
   .footer-brand {
+    display: inline-block;
     color: var(--color-text);
     font-family: var(--font-display);
-    font-size: 2.15rem;
+    font-size: 2.4rem;
     letter-spacing: -.08em;
+    line-height: 1;
     text-decoration: none;
   }
-  .footer-brand span { color: var(--color-accent); }
-  .footer-brand-block p { margin: .8rem 0 .35rem; color: var(--color-text); font-size: .9rem; }
-  .footer-brand-block small, .footer-bottom small { color: var(--color-text-muted); font-size: .72rem; line-height: 1.6; }
-  .footer-group { display: flex; flex-direction: column; align-items: flex-start; gap: .7rem; }
-  .footer-group h2 { margin: .25rem 0 .35rem; color: var(--color-text); font-size: .78rem; font-weight: 700; }
-  .footer-group a { color: var(--color-text-muted); font-size: .78rem; line-height: 1.5; text-decoration: none; }
-  .footer-group a:hover, .footer-bottom a:hover { color: var(--color-accent); }
-  .footer-status-label { display: inline-flex; align-items: center; gap: .5rem; color: var(--color-text-muted); font-size: .76rem; }
-  .footer-status-label i { width: .45rem; height: .45rem; border-radius: 50%; background: var(--color-accent); }
-  .footer-bottom { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.2rem; border-top: 1px solid var(--color-border); }
-  .footer-bottom a { color: var(--color-text-muted); font-size: .75rem; text-decoration: none; }
-  @media (max-width: 760px) {
-    .footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 1.25rem; }
-    .footer-brand-block { grid-column: 1 / -1; }
+
+  .footer-brand span {
+    color: var(--color-accent);
   }
+
+  .footer-brand-block p {
+    margin: 1rem 0 .4rem;
+    color: var(--color-text);
+    font-size: .92rem;
+    line-height: 1.6;
+  }
+
+  .footer-brand-block small,
+  .footer-bottom small {
+    color: var(--color-text-muted);
+    font-size: .76rem;
+    line-height: 1.7;
+  }
+
+  .footer-group {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .8rem;
+  }
+
+  .footer-group h2 {
+    margin: .2rem 0 .45rem;
+    color: var(--color-text);
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .footer-group a {
+    color: var(--color-text-muted);
+    font-size: .82rem;
+    line-height: 1.6;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  .footer-group a:hover,
+  .footer-bottom a:hover {
+    color: var(--color-accent);
+  }
+
+  .footer-group a:focus-visible,
+  .footer-bottom a:focus-visible,
+  .footer-brand:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 5px;
+    border-radius: 3px;
+  }
+
+  .footer-status-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .6rem;
+    padding: .5rem .75rem;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    color: var(--color-text-muted);
+    font-size: .76rem;
+  }
+
+  .footer-status-label i {
+    width: .45rem;
+    height: .45rem;
+    border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .footer-bottom a {
+    color: var(--color-text-muted);
+    font-size: .78rem;
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+
+  @media (max-width: 760px) {
+    .site-footer {
+      padding-top: 3rem;
+    }
+
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.3rem 1.5rem;
+      padding-bottom: 2.3rem;
+    }
+
+    .footer-brand-block {
+      grid-column: 1 / -1;
+      max-width: 400px;
+    }
+
+    .footer-group {
+      gap: .85rem;
+    }
+
+    .footer-group a {
+      font-size: .9rem;
+    }
+
+    .footer-status-label {
+      font-size: .8rem;
+    }
+
+    .footer-brand-block small,
+    .footer-bottom small {
+      font-size: .78rem;
+    }
+
+    .footer-bottom a {
+      font-size: .85rem;
+    }
+  }
+
   @media (max-width: 420px) {
-    .footer-main { grid-template-columns: 1fr 1fr; }
-    .footer-bottom { align-items: flex-start; flex-direction: column; }
+    .footer-main {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem 1rem;
+    }
+
+    .footer-group h2 {
+      font-size: .75rem;
+    }
+
+    .footer-group a {
+      font-size: .84rem;
+    }
+
+    .footer-bottom {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: .7rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .footer-group a,
+    .footer-bottom a {
+      transition: none;
+    }
   }
 </style>

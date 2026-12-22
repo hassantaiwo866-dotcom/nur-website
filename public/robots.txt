@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# Sitemap: set PUBLIC_SITE_URL and add sitemap before production deployment.

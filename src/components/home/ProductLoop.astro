@@ -1,3 +1,4 @@
+
 ---
 const stages = [
   { number: "01", name: "PROTECT", title: "Create healthier boundaries", description: "Reduce exposure to things that pull you away from your intentions. Protection can help create a better starting point." },
@@ -9,33 +10,86 @@ const stages = [
   { number: "07", name: "ADAPT", title: "Adjust your approach", description: "Your circumstances can change. You remain in control of your goals, boundaries and next steps." }
 ];
 ---
+
 <section id="how-it-works" class="loop-section section" aria-labelledby="loop-title">
   <div class="container">
+
     <div class="loop-heading">
       <p class="eyebrow">THE NŪR APPROACH</p>
-      <h2 id="loop-title" class="display-heading">Change is a process.<br /><span>Nūr helps you work through it.</span></h2>
-      <p class="loop-lead">Real progress is not a perfectly straight line. Some days you protect your attention. Some days you need to recover and begin again. Nūr is being built to support the whole process—not just the moment when things go wrong.</p>
+
+      <h2 id="loop-title" class="display-heading">
+        Change is a process.<br />
+        <span>Nūr helps you work through it.</span>
+      </h2>
+
+      <p class="loop-lead">
+        Real progress is not a perfectly straight line. Some days you protect
+        your attention. Some days you need to recover and begin again.
+        Nūr is being built to support the whole process—not just the moment
+        when things go wrong.
+      </p>
     </div>
 
-    <div class="loop-orbit" aria-hidden="true">
-      <span class="orbit-line"></span>
-      <span class="orbit-centre">A process<br />you can return to</span>
-      <span class="orbit-caption">REPEAT · REFLECT · ADJUST</span>
+    <div class="loop-journey" aria-hidden="true">
+      <div class="journey-orbit">
+        <div class="journey-orbit-ring journey-orbit-ring--outer"></div>
+        <div class="journey-orbit-ring journey-orbit-ring--inner"></div>
+
+        <span class="journey-node journey-node--one">01</span>
+        <span class="journey-node journey-node--two">02</span>
+        <span class="journey-node journey-node--three">03</span>
+        <span class="journey-node journey-node--four">04</span>
+        <span class="journey-node journey-node--five">05</span>
+        <span class="journey-node journey-node--six">06</span>
+        <span class="journey-node journey-node--seven">07</span>
+
+        <div class="journey-centre">
+          <span class="journey-centre-symbol">n.</span>
+          <span class="journey-centre-title">A process you can return to</span>
+          <span class="journey-centre-caption">YOUR JOURNEY · YOUR PACE</span>
+        </div>
+      </div>
+
+      <p class="journey-caption">REPEAT <span>·</span> REFLECT <span>·</span> ADJUST</p>
+    </div>
+
+    <div class="stages-intro">
+      <span class="stages-intro-line"></span>
+      <p>SEVEN PARTS OF THE JOURNEY</p>
+      <span class="stages-intro-line"></span>
     </div>
 
     <ol class="stage-grid" aria-label="The seven parts of the Nūr approach">
       {stages.map((stage) => (
-        <li class="stage-card glass-panel">
-          <span class="stage-number">{stage.number}</span>
+        <li class="stage-card">
+          <div class="stage-card-top">
+            <span class="stage-number">{stage.number}</span>
+            <span class="stage-indicator" aria-hidden="true"></span>
+          </div>
+
           <p class="stage-name">{stage.name}</p>
+
           <h3>{stage.title}</h3>
+
           <p class="stage-description">{stage.description}</p>
         </li>
       ))}
     </ol>
 
-    <p class="loop-closing">You can move through this cycle more than once. A difficult day does not erase the work you've already done.</p>
-    <p class="loop-boundary">This is the framework behind Nūr's direction, not a claim that every stage is an automated or fully available app feature today.</p>
+    <div class="loop-ending">
+      <span class="ending-symbol" aria-hidden="true">↻</span>
+
+      <p class="loop-closing">
+        You can move through this cycle more than once.
+        A difficult day does not erase the work you've already done.
+      </p>
+
+      <p class="loop-boundary">
+        This is the framework behind Nūr's direction, not a claim that every
+        stage is an automated or fully available app feature today.
+      </p>
+    </div>
+
   </div>
 </section>
 
@@ -45,82 +99,474 @@ const stages = [
     overflow: hidden;
     border-top: 1px solid var(--color-border);
     background:
-      radial-gradient(ellipse at 50% 32%, rgb(36 120 78 / 12%), transparent 48%),
+      radial-gradient(
+        ellipse at 50% 35%,
+        rgb(36 120 78 / 13%),
+        transparent 48%
+      ),
       var(--color-bg);
   }
-  .loop-heading { max-width: 790px; margin-inline: auto; text-align: center; }
-  .loop-heading h2 { margin: 1rem 0 1.25rem; font-size: clamp(2.45rem, 5.3vw, 4.5rem); }
-  .loop-heading h2 span { color: var(--color-accent); }
-  .loop-lead { max-width: 690px; margin: 0 auto; color: var(--color-text-muted); font-size: 1.02rem; }
-  .loop-orbit {
-    position: relative;
-    display: grid;
-    width: min(100%, 380px);
-    aspect-ratio: 2.6 / 1;
-    place-items: center;
-    margin: 2.5rem auto 2rem;
-  }
-  .orbit-line {
-    position: absolute;
-    inset: 13% 8%;
-    border: 1px solid color-mix(in srgb, var(--color-accent) 48%, transparent);
-    border-radius: 50%;
-    box-shadow: 0 0 35px rgb(101 217 160 / 8%);
-  }
-  .orbit-centre {
-    display: grid;
-    width: 112px;
-    aspect-ratio: 1;
-    place-content: center;
-    border: 1px solid var(--color-border);
-    border-radius: 50%;
-    background: var(--color-surface);
-    color: var(--color-text);
-    font-family: var(--font-display);
-    font-size: .95rem;
-    line-height: 1.2;
+
+  /* SECTION INTRO */
+
+  .loop-heading {
+    max-width: 790px;
+    margin-inline: auto;
     text-align: center;
   }
-  .orbit-caption {
-    position: absolute;
-    bottom: 0;
-    color: var(--color-accent);
-    font-size: .61rem;
-    font-weight: 700;
-    letter-spacing: .17em;
+
+  .loop-heading h2 {
+    margin: 1rem 0 1.25rem;
+    font-size: clamp(2.45rem, 5.3vw, 4.5rem);
+    line-height: 1.08;
   }
+
+  .loop-heading h2 span {
+    color: var(--color-accent);
+  }
+
+  .loop-lead {
+    max-width: 690px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: 1.02rem;
+    line-height: 1.8;
+  }
+
+  /* SEVEN-POINT JOURNEY ORBIT */
+
+  .loop-journey {
+    display: grid;
+    justify-items: center;
+    margin: 3rem auto 3.25rem;
+  }
+
+  .journey-orbit {
+    position: relative;
+    display: grid;
+    width: min(100%, 390px);
+    aspect-ratio: 1;
+    place-items: center;
+    isolation: isolate;
+  }
+
+  .journey-orbit-ring {
+    position: absolute;
+    border: 1px solid rgb(101 217 160 / 18%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .journey-orbit-ring--outer {
+    inset: 7%;
+    border-color: rgb(101 217 160 / 29%);
+    box-shadow: 0 0 45px rgb(101 217 160 / 6%);
+  }
+
+  .journey-orbit-ring--inner {
+    inset: 19%;
+    border-color: rgb(101 217 160 / 12%);
+  }
+
+  .journey-centre {
+    position: relative;
+    display: flex;
+    width: 47%;
+    aspect-ratio: 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    border: 1px solid rgb(101 217 160 / 30%);
+    border-radius: 50%;
+    background:
+      radial-gradient(
+        circle at 50% 20%,
+        rgb(101 217 160 / 13%),
+        transparent 70%
+      ),
+      var(--color-surface);
+    box-shadow:
+      0 0 45px rgb(101 217 160 / 9%),
+      inset 0 0 35px rgb(101 217 160 / 5%);
+    text-align: center;
+  }
+
+  .journey-centre-symbol {
+    margin-bottom: .45rem;
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 2.4rem;
+    line-height: 1;
+  }
+
+  .journey-centre-title {
+    max-width: 125px;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: clamp(.85rem, 2vw, 1rem);
+    line-height: 1.3;
+  }
+
+  .journey-centre-caption {
+    margin-top: .65rem;
+    color: var(--color-text-muted);
+    font-size: .48rem;
+    font-weight: 700;
+    letter-spacing: .13em;
+  }
+
+  /* ORBIT MARKERS */
+
+  .journey-node {
+    position: absolute;
+    z-index: 2;
+    display: grid;
+    width: 2.25rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(101 217 160 / 45%);
+    border-radius: 50%;
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-size: .65rem;
+    font-weight: 700;
+    box-shadow: 0 0 20px rgb(101 217 160 / 10%);
+  }
+
+  .journey-node--one {
+    top: 5%;
+    left: 43%;
+  }
+
+  .journey-node--two {
+    top: 19%;
+    right: 10%;
+  }
+
+  .journey-node--three {
+    top: 56%;
+    right: 4%;
+  }
+
+  .journey-node--four {
+    right: 26%;
+    bottom: 5%;
+  }
+
+  .journey-node--five {
+    bottom: 5%;
+    left: 25%;
+  }
+
+  .journey-node--six {
+    top: 56%;
+    left: 4%;
+  }
+
+  .journey-node--seven {
+    top: 19%;
+    left: 10%;
+  }
+
+  .journey-caption {
+    margin: 1.3rem 0 0;
+    color: var(--color-accent);
+    font-size: .62rem;
+    font-weight: 700;
+    letter-spacing: .2em;
+  }
+
+  .journey-caption span {
+    padding-inline: .4rem;
+    color: var(--color-text-muted);
+  }
+
+  /* STAGE INTRO */
+
+  .stages-intro {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .stages-intro p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .66rem;
+    font-weight: 700;
+    letter-spacing: .19em;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .stages-intro-line {
+    width: min(12%, 75px);
+    height: 1px;
+    background: var(--color-border);
+  }
+
+  /* STAGE CARDS */
+
   .stage-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 1rem;
     margin: 0;
     padding: 0;
     list-style: none;
   }
+
   .stage-card {
-    min-height: 225px;
-    padding: 1.35rem;
+    position: relative;
+    grid-column: span 3;
+    min-width: 0;
+    min-height: 245px;
+    overflow: hidden;
+    padding: 1.5rem;
+    border: 1px solid color-mix(
+      in srgb,
+      var(--color-border) 85%,
+      transparent
+    );
     border-radius: var(--radius-card);
+    background:
+      radial-gradient(
+        ellipse at 100% 0%,
+        rgb(101 217 160 / 9%),
+        transparent 58%
+      ),
+      linear-gradient(
+        145deg,
+        rgb(101 217 160 / 4%),
+        transparent 65%
+      ),
+      var(--color-surface);
+    transition:
+      border-color .25s ease,
+      background-color .25s ease,
+      transform .25s ease,
+      box-shadow .25s ease;
   }
-  .stage-number { color: var(--color-accent); font-size: .7rem; font-weight: 700; letter-spacing: .12em; }
-  .stage-name { margin: 1.25rem 0 .4rem; color: var(--color-accent); font-size: .7rem; font-weight: 700; letter-spacing: .14em; }
-  .stage-card h3 { margin: 0 0 .6rem; font-family: var(--font-display); font-size: 1.45rem; font-weight: 400; line-height: 1.18; }
-  .stage-description { margin: 0; color: var(--color-text-muted); font-size: .84rem; line-height: 1.6; }
-  .loop-closing { max-width: 680px; margin: 2rem auto .65rem; font-family: var(--font-display); font-size: clamp(1.25rem, 2.6vw, 1.7rem); line-height: 1.35; text-align: center; }
-  .loop-boundary { max-width: 700px; margin: 0 auto; color: var(--color-text-muted); font-size: .76rem; text-align: center; }
-  @media (min-width: 761px) {
-    .stage-card:nth-child(5) { grid-column: 2; }
-    .stage-card:nth-child(6), .stage-card:nth-child(7) { grid-column: span 1; }
+
+  .stage-card::before {
+    position: absolute;
+    top: 0;
+    right: 18%;
+    left: 18%;
+    height: 2px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--color-accent),
+      transparent
+    );
+    opacity: .65;
+    content: "";
   }
+
+  .stage-card:nth-child(5) {
+    grid-column: 2 / span 3;
+  }
+
+  .stage-card:nth-child(6) {
+    grid-column: 5 / span 3;
+  }
+
+  .stage-card:nth-child(7) {
+    grid-column: 8 / span 3;
+  }
+
+  .stage-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .stage-number {
+    display: inline-grid;
+    width: 2.35rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(101 217 160 / 35%);
+    border-radius: 50%;
+    background: rgb(101 217 160 / 7%);
+    color: var(--color-accent);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .04em;
+  }
+
+  .stage-indicator {
+    width: .4rem;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--color-accent);
+    opacity: .55;
+    box-shadow: 0 0 12px rgb(101 217 160 / 40%);
+  }
+
+  .stage-name {
+    margin: 1.2rem 0 .5rem;
+    color: var(--color-accent);
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+  }
+
+  .stage-card h3 {
+    margin: 0 0 .7rem;
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 400;
+    line-height: 1.2;
+  }
+
+  .stage-description {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: .86rem;
+    line-height: 1.7;
+  }
+
+  /* CLOSING MESSAGE */
+
+  .loop-ending {
+    max-width: 720px;
+    margin: 3rem auto 0;
+    padding-top: 2rem;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+  }
+
+  .ending-symbol {
+    display: inline-grid;
+    width: 2.6rem;
+    aspect-ratio: 1;
+    place-items: center;
+    border: 1px solid rgb(101 217 160 / 35%);
+    border-radius: 50%;
+    color: var(--color-accent);
+    font-size: 1.45rem;
+  }
+
+  .loop-closing {
+    max-width: 680px;
+    margin: 1rem auto .8rem;
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 2.6vw, 1.7rem);
+    line-height: 1.4;
+  }
+
+  .loop-boundary {
+    max-width: 700px;
+    margin: 0 auto;
+    color: var(--color-text-muted);
+    font-size: .76rem;
+    line-height: 1.65;
+  }
+
+  /* HOVER POLISH */
+
+  @media (hover: hover) and (pointer: fine) {
+    .stage-card:hover {
+      border-color: rgb(101 217 160 / 45%);
+      transform: translateY(-4px);
+      box-shadow: 0 15px 38px rgb(0 0 0 / 15%);
+    }
+  }
+
+  /* TABLET */
+
   @media (max-width: 900px) {
-    .stage-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .stage-card:nth-child(5) { grid-column: auto; }
+    .stage-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage-card,
+    .stage-card:nth-child(5),
+    .stage-card:nth-child(6),
+    .stage-card:nth-child(7) {
+      grid-column: auto;
+    }
+
+    .stage-card {
+      min-height: 220px;
+    }
   }
+
+  /* MOBILE */
+
   @media (max-width: 560px) {
-    .loop-orbit { width: min(100%, 300px); margin-block: 2rem 1.5rem; }
-    .stage-grid { grid-template-columns: 1fr; gap: .75rem; }
-    .stage-card { min-height: 0; padding: 1.2rem; }
-    .stage-name { margin-top: .8rem; }
-    .stage-card h3 { font-size: 1.35rem; }
+    .loop-heading h2 {
+      font-size: clamp(2.2rem, 9vw, 3rem);
+    }
+
+    .loop-lead {
+      font-size: .94rem;
+    }
+
+    .loop-journey {
+      margin-block: 2rem 2.5rem;
+    }
+
+    .journey-orbit {
+      width: min(100%, 320px);
+    }
+
+    .journey-node {
+      width: 1.9rem;
+      font-size: .58rem;
+    }
+
+    .journey-centre-symbol {
+      font-size: 2rem;
+    }
+
+    .journey-centre-caption {
+      font-size: .42rem;
+    }
+
+    .stages-intro {
+      gap: .65rem;
+    }
+
+    .stages-intro p {
+      font-size: .57rem;
+      letter-spacing: .13em;
+    }
+
+    .stage-grid {
+      grid-template-columns: 1fr;
+      gap: .8rem;
+    }
+
+    .stage-card {
+      min-height: 0;
+      padding: 1.25rem;
+    }
+
+    .stage-name {
+      margin-top: .9rem;
+    }
+
+    .stage-card h3 {
+      font-size: 1.4rem;
+    }
+
+    .loop-ending {
+      margin-top: 2.2rem;
+      padding-top: 1.5rem;
+    }
+  }
+
+  /* ACCESSIBILITY */
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage-card {
+      transition: none;
+    }
   }
 </style>
