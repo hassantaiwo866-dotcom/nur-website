@@ -221,3 +221,47 @@ The homepage closing callout in `src/components/home/AlphaCallout.astro` and the
 No email address, age confirmation or other personal information is collected. There is no waitlist, application submission, email verification, invitation workflow or download link. This is a status display, not an alpha access system.
 
 The status must be changed only after the application process, privacy notice, legal review, support ownership and distribution method are implemented and verified.
+
+## 12. Handover decision: no website authentication or waitlist for this release
+
+**Decision date:** 20 December 2026
+
+### Sign-up / sign-in pages
+
+Dedicated sign-up and sign-in pages are **not required** for the current website release and were
+not added. `docs/WEBSITE_ARCHITECTURE.md` assigns user accounts and application sessions to the
+separate Android application. The public website must not read private app data, reuse the app's
+database or expose privileged credentials in browser code. Adding login buttons without a backend
+would be non-functional and misleading.
+
+If website authentication is planned later, the correct architecture is a narrowly scoped,
+authenticated server-side interface with its own consent boundary, kept separate from app user
+data. That is an architectural decision requiring approval, not a missing component to fill in
+now.
+
+### Waitlist / early access
+
+There is **no functional waitlist**. The only current UI is the honest closed-state status callout
+described in section 11. No form, local-storage fallback, fake success state or covert tracking was
+introduced. This matches section 1 and section 8: an active submission form must not be shown while
+applications are closed and no secured backend exists.
+
+Early access means a small, carefully supported closed alpha with limited places, controlled
+invitation batches and explicit alpha limitations. Requests would be consideration only, never a
+guarantee of access. The minimum data would be email, age eligibility and privacy acknowledgement,
+with a separate optional product-updates consent. Submitted data would be used only to verify the
+address, manage the request and send necessary alpha status messages.
+
+The required next steps before any collection are:
+
+1. Approve the adult-only alpha policy and supported-device/known-issues list.
+2. Select and secure a waitlist backend isolated from app user data, with server-side validation,
+   rate limiting, single-use expiring tokens and least-privilege credentials.
+3. Complete legal/privacy review, define the data controller and contact, and publish retention and
+   deletion periods.
+4. Implement double opt-in, unsubscribe and a failure path that never claims submission succeeded
+   unless the backend confirms it.
+5. Only then change the homepage status and add a real request flow.
+
+Until all five steps are complete, the status copy must remain closed and must not imply that an
+application was submitted.

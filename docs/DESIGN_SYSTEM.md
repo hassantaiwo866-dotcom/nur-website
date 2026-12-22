@@ -182,6 +182,61 @@ Use a centred, vertically stacked composition. Keep the headline, supporting sen
 
 The website hero is persistent landing-page content. It is not a timed splash screen and must never force visitors to wait before browsing.
 
+
+### Section-specific visual direction
+
+The website must use a distinct visual treatment for each major section.
+The hero globe is the primary landing-page visual; it is not a site-wide
+background and must not become a repeated motif across every section.
+
+#### 1. Landing page — Hero
+
+- Use the orbital globe as the hero's main visual, replacing the previous
+  concentric-ring, horizon and light-core hero artwork.
+- Keep the globe and its animation contained within HeroSection.astro.
+- Keep the sphere stationary in orientation; animate its illumination instead.
+- Animate subtle illumination across the sphere to create slow atmospheric movement.
+- Keep both orbital paths; animate them independently and in opposite directions.
+- Keep movement restrained, low-distraction and consistent with reduced-motion preferences.
+- Keep the hero text readable and visually separate from the globe.
+- Do not extend the globe into BaseLayout.astro or use it as a full-page
+  background.
+- Keep a static visual fallback and respect reduced-motion preferences.
+
+#### 2. How Nūr works
+
+- Use flowing light paths to reinforce the seven-stage Nūr journey.
+- Let the paths communicate continuity and progression between stages.
+- Do not introduce a second globe or repeat the hero's main artwork.
+
+#### 3. Feature sections
+
+- Use layered atmosphere and subtle gradients to create depth.
+- Use restrained glass surfaces where they improve hierarchy.
+- Add small decorative highlights selectively.
+- Keep content surfaces readable; glass and decorative effects are not
+  universal treatments.
+
+#### 4. About and recovery
+
+- Use human-centred imagery where it adds meaning.
+- Use gentle lighting and transitions to support the themes of recovery,
+  reflection and forward movement.
+- Avoid imagery or effects that imply shame, fear, punishment or guaranteed
+  outcomes.
+
+#### Shared constraints
+
+- Preserve the existing visual principles: calm, premium, human, focused
+  and quietly optimistic.
+- Keep motion purposeful, lightweight and optional.
+- Respect prefers-reduced-motion.
+- Do not let decorative visuals obscure content, navigation or controls.
+- Keep the site usable when decorative assets or animation are unavailable.
+
+This section records the approved visual direction. It does not mean that
+every treatment above has already been implemented or verified.
+
 ## 10. Interaction and motion
 
 - Motion is slow, purposeful and optional.
