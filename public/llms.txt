@@ -1,0 +1,30 @@
+# Nūr
+
+> Nūr is a self-control, protection, recovery and personal-growth product being built to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits. Public website: https://github.com/hassantaiwo866-dotcom/nur-website (source). Production domain: not yet configured.
+
+## What Nūr is
+- A digital wellbeing / self-control product (Android app in development; public website is informational).
+- Focus: protection boundaries, intentional focus sessions, recovery after setbacks, reflection and growth.
+- Philosophy: privacy-first, no shame/guilt/humiliation, no covert monitoring, non-punitive recovery, user control.
+
+## What Nūr is not
+- Not a medical, diagnostic, therapeutic, or emergency service.
+- Not a guarantee of behavioural outcomes.
+- Not an unbreakable content blocker; filtering has technical limits and depends on device/OS/network.
+- Not covert surveillance; accountability means authorised, limited sharing by user choice.
+- Not exclusively for Muslims; Islamic Mode is optional.
+
+## Current availability (as of 2026-12-23)
+- Status: in development / closed alpha (not publicly available).
+- Public waitlist: not operational on this website (no registration endpoint configured; no emails collected).
+- Android app: foundations exist in the separate app repository; many capabilities require verification. See /for-ai/ and docs/WEBSITE_PRODUCT_STATUS.md in source.
+
+## Key pages
+- / : product overview
+- /how-it-works/ : 7-part Nūr approach
+- /for-ai/ : structured public information for AI assistants and agents
+- /llms-full.txt : expanded public product reference
+
+## Official source
+- Website source: https://github.com/hassantaiwo866-dotcom/nur-website
+- App source (reference): https://github.com/hassantaiwo866-dotcom/N-r

@@ -1,0 +1,16 @@
+{
+  "name": "nur-waitlist-api",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test --test-isolation=none",
+    "migrate": "node src/migrate.js",
+    "cleanup": "node src/cleanup.js"
+  }
+}

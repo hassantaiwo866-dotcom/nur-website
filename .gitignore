@@ -13,12 +13,26 @@ yarn-error.log*
 pnpm-debug.log*
 
 
-# environment variables
+# environment variables (keep .env.example templates trackable)
 .env
+.env.local
+.env.development
+.env.development.local
+.env.test.local
 .env.production
+.env.production.local
+!**/.env.example
 
 # macOS-specific files
 .DS_Store
 
 # jetbrains setting folder
 .idea/
+
+# local waitlist api runtime data
+services/waitlist-api/data/
+services/waitlist-api/.env
+services/waitlist-api/.env.local
+services/waitlist-api/.env.development.local
+services/waitlist-api/.env.test.local
+services/waitlist-api/.env.production.local

@@ -33,9 +33,9 @@ The architecture should favour simplicity over unnecessary technical complexity.
 | Styling | CSS, with reusable design tokens | To implement |
 | Content | Markdown/MDX where useful | Proposed |
 | Hosting | Cloudflare Pages candidate | Not selected |
-| Waitlist backend | Separate serverless service | Not implemented |
-| Waitlist database | Separate secured database | Not selected |
-| Transactional email | Verified email provider | Not selected |
+| Waitlist backend | Separate Node + SQLite API (`services/waitlist-api`) | Implemented locally / tested locally; not deployed |
+| Waitlist database | SQLite (persistent disk required when hosted) | Implemented locally; hosting/storage unverified |
+| Transactional email | Resend HTTPS adapter (mocked tests only) | Prepared locally; real delivery unverified |
 | Analytics | None initially | Product decision |
 | CI | Build and quality checks | To implement |
 
@@ -53,7 +53,7 @@ The website and Android application are separate systems.
 - Help and FAQ content.
 - Closed-alpha information.
 - Public support and legal information.
-- Future waitlist and data-request interfaces.
+- Waitlist interface (implemented locally, public registration inactive) and future data-request interfaces.
 
 ### Android application responsibilities
 
@@ -233,9 +233,9 @@ Keep interactive components separate from ordinary page content so they can be t
 
 ## 9. Waitlist architecture
 
-**Status: Planned; not implemented.**
+**Status: Implemented locally / tested locally / not deployed / not publicly operational.** Public registration is inactive, real email delivery is unverified, hosting/persistent storage is unverified, and privacy/legal approval is outstanding. See `docs/WAITLIST_ARCHITECTURE.md` for the current reference implementation.
 
-When the closed-alpha waitlist is approved, use a separate backend.
+The early-access waitlist is separate from closed alpha and uses a separate backend.
 
 Proposed request flow:
 
@@ -421,7 +421,7 @@ A successful build alone does not prove that the website is ready to launch.
 4. Build the homepage.
 5. Build initial trust and product-information pages.
 6. Add accessible interactive demonstrations.
-7. Implement waitlist infrastructure only after the privacy and backend decisions are approved.
+7. Keep the local waitlist reference implementation inactive publicly until privacy/legal, hosting, and real-provider decisions are approved (see `docs/WAITLIST_ARCHITECTURE.md`).
 8. Add CI and quality checks.
 9. Verify production hosting, domain and release readiness.
 

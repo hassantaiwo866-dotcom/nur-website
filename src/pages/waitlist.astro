@@ -1,0 +1,146 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+/**
+ * Waitlist integration (local implementation complete; public operation requires approved deployment/config).
+ * - Frontend posts to PUBLIC_WAITLIST_ENDPOINT (HTTPS) when configured.
+ * - No data is collected when endpoint is not configured.
+ * - Backend reference implementation: services/waitlist-api (local/tested with file email outbox).
+ */
+const endpoint = (import.meta.env.PUBLIC_WAITLIST_ENDPOINT || "").trim();
+const isConfigured = /^https:\/\//.test(endpoint);
+---
+<BaseLayout
+  title="Early-access waitlist — Nūr"
+  description="Join the Nūr early-access waitlist. Email-only, explicit consent, verification required. Registration is only active when an approved backend is configured."
+>
+  <section class="section">
+    <div class="container wrap">
+      <p class="eyebrow">EARLY ACCESS</p>
+      <h1 class="display-heading">Join the Nūr early-access waitlist</h1>
+      <p class="lead">Get an email when Nūr early access is available. Email only. No unnecessary personal information.</p>
+
+      <div class="notice" role="status" aria-live="polite">
+        <p><strong>What joining means:</strong> you are asking to receive launch and early-access updates about Nūr. This is not an app account and not closed-alpha acceptance.</p>
+        <p><strong>Privacy:</strong> we ask for your email address and explicit consent only. You’ll need to confirm your email (double opt-in). You can unsubscribe or request deletion using links sent by the system.</p>
+        {!isConfigured && <p><strong>Current status:</strong> registration is temporarily unavailable because the approved production waitlist endpoint is not configured. No email address is collected by this page.</p>}
+      </div>
+
+      <div class="grid">
+        <div class="panel">
+          <h2>Before you submit</h2>
+          <ul>
+            <li>Email address only.</li>
+            <li>Explicit consent required (unchecked by default).</li>
+            <li>Verification email required before you are added as confirmed.</li>
+            <li>Unsubscribe/delete links are provided by the waitlist system.</li>
+            <li>No phone number, religious/health information, intimate disclosures, browsing history, or Nūr app activity.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h2>Request early-access updates</h2>
+          <form id="waitlist-form" class="form" novalidate>
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required aria-describedby="waitlist-status" />
+
+            <label class="check">
+              <input id="consent" name="consent" type="checkbox" required />
+              <span>I agree to receive Nūr launch and early-access emails. I understand I can unsubscribe at any time.</span>
+            </label>
+
+            <p class="small">By submitting, you confirm this is your email address and you gave explicit consent. Consent timestamp and policy version are recorded by the waitlist service when configured.</p>
+
+            <button type="submit" class="button" id="waitlist-submit">Join waitlist</button>
+            <p id="waitlist-status" class="small status" aria-live="polite">
+              {isConfigured
+                ? "Enter your email and consent to receive a confirmation email."
+                : "Registration is temporarily unavailable (configuration pending). No email was collected."}
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <div class="panel muted-panel">
+        <h2>Data handling</h2>
+        <p class="small">This website page does not store your email. When a configured backend is used, the backend stores the minimum needed for waitlist management: normalised email, consent value, consent timestamp, policy version, source, verification status, and token hashes/expiry for verification/unsubscribe/delete. No marketing profiling. No public list of addresses.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script define:vars={{ endpoint, isConfigured }}>
+  const form = document.getElementById('waitlist-form');
+  const status = document.getElementById('waitlist-status');
+  const submit = document.getElementById('waitlist-submit');
+  const policyVersion = '2026-12-23';
+
+  function setStatus(message) { if (status) status.textContent = message; }
+
+  if (form) {
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isConfigured || !endpoint) {
+        setStatus('Registration is temporarily unavailable (configuration pending). No email was collected.');
+        return;
+      }
+      const email = /** @type {HTMLInputElement} */ (document.getElementById('email'))?.value?.trim() || '';
+      const consent = /** @type {HTMLInputElement} */ (document.getElementById('consent'))?.checked === true;
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        setStatus('Please enter a valid email address.');
+        return;
+      }
+      if (!consent) {
+        setStatus('Explicit consent is required before submitting.');
+        return;
+      }
+      submit?.setAttribute('disabled', 'true');
+      setStatus('Submitting your request...');
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email,
+            consent: true,
+            consentTimestamp: new Date().toISOString(),
+            policyVersion,
+            source: 'website-waitlist'
+          })
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok) {
+          setStatus(data.message || 'If this email can receive messages, a confirmation email has been sent.');
+          form.reset();
+        } else {
+          setStatus(data.message || 'Registration could not be completed right now. Please try again later.');
+        }
+      } catch {
+        // Network/CORS/fetch failure - no data confirmation.
+        setStatus('Registration could not be completed right now. Please check your connection and try again later.');
+      } finally {
+        submit?.removeAttribute('disabled');
+      }
+    });
+  }
+</script>
+
+<style>
+  .wrap { max-width: 1000px; }
+  .lead { color: var(--color-text-muted); max-width: 760px; line-height: 1.8; }
+  .notice { margin: 1.5rem 0; padding: 1rem 1.1rem; border: 1px solid var(--color-border); border-radius: 1rem; background: rgb(255 255 255 / 2%); }
+  .notice p { margin: .4rem 0; color: var(--color-text-muted); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.5rem; }
+  .panel { border: 1px solid var(--color-border); border-radius: 1rem; padding: 1.2rem; background: rgb(255 255 255 / 2%); }
+  .panel h2 { margin-top: 0; font-size: 1.1rem; }
+  .panel ul { color: var(--color-text-muted); line-height: 1.8; padding-left: 1.2rem; }
+  .form { display: grid; gap: .75rem; }
+  label { font-size: .92rem; }
+  input[type="email"] { width: 100%; padding: .85rem 1rem; border-radius: .75rem; border: 1px solid var(--color-border); background: transparent; color: var(--color-text); }
+  input:disabled, button:disabled { opacity: .6; cursor: not-allowed; }
+  .check { display: grid; grid-template-columns: auto 1fr; gap: .7rem; align-items: start; color: var(--color-text-muted); font-size: .9rem; line-height: 1.6; }
+  .small { font-size: .86rem; color: var(--color-text-muted); line-height: 1.7; }
+  .status { min-height: 1.2em; }
+  .muted-panel { margin-top: 1rem; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+</style>

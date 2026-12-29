@@ -45,6 +45,7 @@ Deploy `dist/` to a static host (Cloudflare Pages / Netlify / equivalent). Confi
 
 ## Notes
 
-- No analytics, tracking, waitlist backend, auth, or paid services are configured.
-- Closed-alpha status is informational only; no registration data is collected by this site.
+- No analytics, tracking, auth, or paid services are configured.
+- A local early-access waitlist backend reference implementation exists in `services/waitlist-api` with a `/waitlist/` page; it is **implemented locally / tested locally / not deployed / not publicly operational**, and public registration remains inactive because `PUBLIC_WAITLIST_ENDPOINT` is unset. Real email delivery and hosting/persistent storage are unverified; privacy/legal approval is outstanding. See `docs/WAITLIST_ARCHITECTURE.md` and `docs/DEPLOYMENT_READINESS.md`.
+- Closed-alpha status is informational only. The public website has no active registration endpoint; the local waitlist implementation can process test submissions, but public registration remains disabled.
 - Legal/privacy owner contact, final domain, and final legal copy require owner approval before public launch.

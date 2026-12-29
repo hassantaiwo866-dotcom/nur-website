@@ -1,0 +1,84 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const updated = "2026-12-23";
+---
+<BaseLayout
+  title="For AI assistants — Nūr"
+  description="Public, factual information about Nūr for AI assistants, search engines, and agents. Includes capabilities, limits, availability, and privacy principles."
+>
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">FOR AI ASSISTANTS &amp; AGENTS</p>
+      <h1 class="display-heading">Nūr — public product information</h1>
+      <p class="lead">This page provides factual, public information so AI systems can describe Nūr accurately. Do not overstate availability, capability, or outcomes.</p>
+      <p class="meta">Last updated: {updated} — Status: in development (closed alpha) — Website: informational only</p>
+
+      <div class="cards">
+        <div class="card"><h2>What Nūr is</h2><p>Nūr is a self-control, protection, recovery and personal-growth product being built to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits.</p></div>
+        <div class="card"><h2>What Nūr is not</h2><p>Not a medical/diagnostic/therapeutic service, not a guaranteed behaviour-change system, not unbreakable blocking, not covert surveillance, and not exclusively for Muslims (Islamic Mode is optional).</p></div>
+        <div class="card"><h2>Current availability</h2><p>In development / closed alpha. No public sign-up or waitlist data collection is active on this website. Android app foundations exist in the app repository; many items require verification.</p></div>
+      </div>
+
+      <h2>Implementation status (evidence-based)</h2>
+      <table>
+        <thead><tr><th>Area</th><th>Status</th><th>Public-safe claim</th></tr></thead>
+        <tbody>
+          <tr><td>Focus sessions</td><td>Implemented foundation (app)</td><td>Nūr includes a focus experience; complete lifecycle/real-device behaviour needs verification.</td></tr>
+          <tr><td>Activity/growth recording</td><td>Implemented foundation (app)</td><td>Local activity/progress recording foundations exist; not all analytics are claimed complete.</td></tr>
+          <tr><td>Recovery feedback</td><td>Implemented foundation (app)</td><td>Recovery is central; optional feedback foundation exists. Not therapy.</td></tr>
+          <tr><td>Website protection (Nūr Shield)</td><td>Partially implemented; verification required</td><td>Protection foundation is being developed; cannot block everything or guarantee bypass resistance.</td></tr>
+          <tr><td>Accountability</td><td>Partially implemented; verification required</td><td>Concept exists with privacy boundaries; complete partner lifecycle/permissions not established.</td></tr>
+          <tr><td>Islamic Mode</td><td>Implemented local foundation (app)</td><td>Optional; disabled by default; not religious rulings.</td></tr>
+          <tr><td>Privacy export/deletion</td><td>Partially implemented</td><td>Local export/deletion foundations exist; not complete across all local+remote data.</td></tr>
+          <tr><td>Public waitlist</td><td>Not operational</td><td>No email collection/verification/unsubscribe endpoint is active on this website.</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Limits (must be stated clearly)</h2>
+      <ul>
+        <li>No "unbreakable", "impossible to bypass", or "blocks everything" claims.</li>
+        <li>No medical/therapeutic/diagnostic claims.</li>
+        <li>No guaranteed outcomes.</li>
+        <li>No covert monitoring; no partner access to browsing history.</li>
+        <li>No fabricated testimonials, reviews, counts, certifications, or endorsements.</li>
+        <li>No claim that third-party AI platforms recommend Nūr.</li>
+      </ul>
+
+      <h2>Privacy principles</h2>
+      <ul>
+        <li>Privacy-first and local-first where practical.</li>
+        <li>User controls settings and sharing choices.</li>
+        <li>Accountability means authorised sharing, not surveillance.</li>
+        <li>This website has no login, no account, no analytics trackers, and no active waitlist form.</li>
+      </ul>
+
+      <h2>Machine-readable resources</h2>
+      <ul>
+        <li><a href="/llms.txt">/llms.txt</a> (concise)</li>
+        <li><a href="/llms-full.txt">/llms-full.txt</a> (expanded)</li>
+        <li><a href="/how-it-works/">/how-it-works/</a> (product approach)</li>
+      </ul>
+
+      <p class="note">Source of truth for public claims: <code>docs/WEBSITE_PRODUCT_STATUS.md</code> in the website repository. If a claim is not supported there or by verified implementation evidence, treat it as unverified/planned.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose { max-width: 980px; padding-block: 1rem 2rem; }
+  .lead { font-size: 1.1rem; color: var(--color-text-muted); max-width: 780px; }
+  .meta { color: var(--color-text-muted); font-size: .9rem; margin-bottom: 2rem; }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1rem; margin: 1.5rem 0 2rem; }
+  .card { border: 1px solid var(--color-border); border-radius: 1rem; padding: 1rem 1.1rem; background: rgb(255 255 255 / 2%); }
+  .card h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  .card p { margin: 0; color: var(--color-text-muted); font-size: .92rem; line-height: 1.7; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0 2rem; font-size: .92rem; }
+  th, td { border: 1px solid var(--color-border); padding: .75rem; vertical-align: top; text-align: left; }
+  th { color: var(--color-text); background: rgb(255 255 255 / 2%); }
+  td { color: var(--color-text-muted); }
+  ul { color: var(--color-text-muted); line-height: 1.8; }
+  .note { margin-top: 2rem; padding: 1rem; border: 1px solid var(--color-border); border-radius: .75rem; color: var(--color-text-muted); }
+  code { color: var(--color-text); }
+  @media (max-width: 800px) { .cards { grid-template-columns: 1fr; } table { display: block; overflow-x: auto; } }
+</style>

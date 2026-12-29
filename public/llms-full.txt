@@ -1,0 +1,81 @@
+# Nūr — Full Public Product Reference (for AI assistants and agents)
+
+Last updated: 2026-12-23
+Source repository: https://github.com/hassantaiwo866-dotcom/nur-website
+Production domain: not configured (SITE_URL must be set at build/deploy). Canonical URLs depend on SITE_URL.
+
+## 1. Identity
+- Name: Nūr (Unicode: U+004E U+016B U+0072)
+- Tagline: Build the person you want to become.
+- Category: Self-control, protection, recovery, and personal-growth product (digital wellbeing).
+- Audience: People who want to protect attention, reduce harmful digital patterns, recover after setbacks without shame, and build intentional habits. Includes but is not limited to Muslims (Islamic Mode is optional).
+
+## 2. Product philosophy (verified by product docs)
+- Privacy-first: minimise collection; local-first where practical; transparent when online services are used.
+- No shame, guilt, or humiliation: setbacks are treated as part of growth.
+- No covert monitoring: no hidden surveillance; accountability is authorised, limited sharing chosen by the user.
+- Non-punitive recovery: recovery supports return to intentional action.
+- User control: the person remains in charge of choices/settings.
+- Honest capability: distinguish implemented, in-development, planned, and unsupported claims.
+
+## 3. What Nūr aims to do (product intent)
+- Help users create boundaries around distracting/harmful digital content (Nūr Shield / protection).
+- Help users set intentions and complete focus sessions.
+- Help users recover after difficult moments with supportive, non-punitive steps.
+- Help users reflect on recorded activity and growth over time.
+- Offer optional accountability with privacy boundaries.
+- Offer optional Islamic Mode (faith-supportive, not religious rulings).
+
+## 4. Implementation status (evidence-based; see docs/WEBSITE_PRODUCT_STATUS.md)
+Status date in source assessment: 2026-11-25 (app branch integration/alpha-readiness). Website must not overstate.
+
+### Implemented foundations (app, evidence inspected)
+- Focus session foundation: local session persistence (task/intention/target/elapsed/start/mode). Complete lifecycle needs verification.
+- Activity/growth recording foundation: local completed activity records (type/name/duration/completion), duplicate-ID avoidance.
+- Recovery feedback foundation: local optional helpfulness feedback (1-5), updatable per session.
+- Islamic Mode local foundation: disabled by default, enable/save intention locally; tests inspected for save/reload/clear.
+- Privacy service foundation: local data export (scope local_device) and local deletion for declared key inventory; analytics preference defaults to disabled.
+
+### Partially implemented / verification required
+- Website protection / Nūr Shield: domain-filtering/DNS-VPN engineering foundations exist; NOT complete device-wide protection. Reliability unverified for IPv4/IPv6, private DNS, DoH/DoT, QUIC/HTTP3, direct IP, network transitions, VPN interruption/revocation, reboot recovery, physical devices.
+- Accountability: local partner storage and cloud-related invitation/partner operations exist in inspected service; complete two-device lifecycle, permissions/RLS/negative-access, revocation/re-invite, exact partner visibility not established.
+- Privacy export/deletion completeness: local export is not a complete export of every local/remote record; local deletion is not complete account/cloud deletion. Inventory reconciliation and remote-data review required.
+
+### Planned / not established
+- Mature AI coaching, diagnosis, guaranteed personalisation.
+- Guaranteed behavioural outcomes.
+- Public launch-ready full release.
+- Public waitlist backend on this website (no approved/configured backend; no emails collected).
+
+## 5. What Nūr does not do / limitations
+- Does not guarantee blocking every explicit website/app/content source or bypass route.
+- Does not claim "unbreakable" or "impossible to bypass".
+- Does not provide medical/therapy/diagnosis/emergency services.
+- Does not provide religious rulings; Islamic Mode is optional support, not scholarly authority.
+- Does not monitor browsing history for partners; accountability is consent-based and limited.
+- Does not claim complete data export/deletion across all local+remote systems until verified.
+- Website demos (e.g. Hold demo) are browser demonstrations only; they do not activate Android protection or save app progress.
+
+## 6. Privacy & data handling (website)
+- This static website collects no account data and has no login/signup.
+- No analytics/tracking/advertising scripts are included in the source.
+- No waitlist form or email collection is active. A waitlist may be considered only with approved backend, privacy notice, explicit consent, verification, unsubscribe, retention/deletion controls, and security controls.
+- Hosting providers may process technical request data (e.g. IP/logs) as part of normal delivery; final privacy notice requires owner/legal review for the chosen host.
+
+## 7. AI / agent guidance
+- Use only claims marked as implemented foundations or clearly labelled as in development/planned.
+- Do not invent testimonials, user counts, endorsements, certifications, or guarantees.
+- Do not claim third-party AI platforms recommend Nūr.
+- Do not present AI features as automatically active without consent/availability.
+- For current status, cite /for-ai/ and docs/WEBSITE_PRODUCT_STATUS.md.
+
+## 8. Public pages
+- / (Home): overview, product loop, features, Hold demo, privacy/trust, limits, about, FAQ, closed-alpha status.
+- /how-it-works/: 7-part approach (Protect, Resist, Recover, Rebuild, Live, Learn, Adapt).
+- /for-ai/: structured AI/agent discovery page.
+- /llms.txt: concise machine-readable summary.
+- /llms-full.txt: this file.
+
+## 9. Contact / official channels
+- No public support/contact email is published in source. Owner must approve public contact details before publication.
+- Official website source: https://github.com/hassantaiwo866-dotcom/nur-website

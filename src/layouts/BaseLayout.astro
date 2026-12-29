@@ -15,6 +15,35 @@ const {
 
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : undefined;
 const socialImage = Astro.site ? new URL('/images/nur-hero-orbital.webp', Astro.site).toString() : undefined;
+const siteUrl = Astro.site ? Astro.site.toString() : undefined;
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "N\u016br",
+      "url": siteUrl,
+      "description": description,
+      "inLanguage": "en"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "N\u016br",
+      "applicationCategory": "LifestyleApplication",
+      "operatingSystem": "Android (in development)",
+      "description": "N\u016br is a self-control, protection, recovery and personal-growth product in development. It aims to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits.",
+      "url": siteUrl,
+      "featureList": [
+        "Focus sessions (foundation, verification required)",
+        "Website/content protection foundation (verification required)",
+        "Recovery and reflection support (non-punitive)",
+        "Activity and growth recording foundation",
+        "Optional accountability with privacy boundaries (partial)",
+        "Optional Islamic Mode (local foundation)"
+      ]
+    }
+  ]
+};
 ---
 
 <!doctype html>
@@ -40,6 +69,7 @@ const socialImage = Astro.site ? new URL('/images/nur-hero-orbital.webp', Astro.
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <title>{title}</title>
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
   </head>
 
   <body>
@@ -76,6 +106,7 @@ const socialImage = Astro.site ? new URL('/images/nur-hero-orbital.webp', Astro.
             <a href="/#privacy">Privacy &amp; Trust</a>
             <a href="/#limits">What Nūr cannot do</a>
             <a href="/#faq">Frequently asked questions</a>
+            <a href="/for-ai/">For AI assistants</a>
           </nav>
 
           <div class="footer-group footer-status">

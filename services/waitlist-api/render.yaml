@@ -1,0 +1,44 @@
+# Render Blueprint (reference only - DO NOT deploy without owner approval)
+# This file contains NO secrets. Configure secrets in Render dashboard env vars.
+# Single-instance assumption: SQLite + process-local in-memory rate limiter (resets on restart);
+# TRUST_PROXY=false by default: proxy trust stays disabled until the real hosting proxy is
+# verified to overwrite X-Forwarded-For (otherwise clients can spoof that header to bypass
+# rate limits). Do NOT claim Render proxy behaviour is verified.
+# Production abuse protection (WAF/shared rate limiting/monitoring) still required.
+services:
+  - type: web
+    name: nur-waitlist-api
+    runtime: node
+    plan: starter # owner chooses plan; persistent disk requires supported plan
+    rootDir: services/waitlist-api
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    numInstances: 1
+    disk:
+      name: waitlist-data
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: DB_PATH
+        value: /var/data/waitlist.sqlite
+      - key: TRUST_PROXY
+        value: "false"
+      - key: APP_BASE_URL
+        sync: false
+      - key: WAITLIST_API_BASE_URL
+        sync: false
+      - key: CORS_ALLOWED_ORIGINS
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: EMAIL_FROM
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: POLICY_VERSION
+        value: "2026-12-23"

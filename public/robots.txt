@@ -1,4 +1,10 @@
 User-agent: *
 Allow: /
 
-# Sitemap: set PUBLIC_SITE_URL and add sitemap before production deployment.
+# Public AI/agent discovery resources
+# /llms.txt
+# /llms-full.txt
+# /for-ai/
+# /waitlist/ (informational only; no active collection)
+
+# Sitemap: configure SITE_URL and sitemap integration before production deployment.
