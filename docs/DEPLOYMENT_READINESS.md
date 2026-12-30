@@ -1,6 +1,6 @@
 # Nūr Website — Deployment Readiness
 
-**Status:** STATIC WEBSITE DEPLOYED / CUSTOM DOMAIN ROUTES VERIFIED IN PART / WAITLIST API NOT DEPLOYED
+**Status:** STATIC WEBSITE DEPLOYED / CUSTOM DOMAIN ROUTES VERIFIED IN PART / WAITLIST API NOT DEPLOYED / REGISTRATION FAIL-CLOSED GUARD ADDED ON REVIEW BRANCH
 **Date:** 2026-12-30
 
 ## Build / runtime
@@ -42,11 +42,18 @@ The `/waitlist/` page may therefore be publicly visible while clearly reporting 
 - Health check: `/health` (DB reachability check); DB path configurable via `DB_PATH`; safe startup migrations.
 - Resend HTTPS adapter implemented with env config + timeout/failure handling; **mocked tests only — not real delivery verification; no real emails sent.**
 
+### Registration safety guard (review branch; not merged or deployed)
+- `WAITLIST_REGISTRATION_ENABLED` is fail-closed: absent, empty, `false`, or any value other than the exact string `true` disables subscription.
+- Disabled `POST /api/waitlist/subscribe` returns `503 registration_disabled` before rate limiting, request-body parsing, SQLite writes, token creation or email delivery.
+- `GET /api/waitlist/status` reports `registrationEnabled`; `operational` continues to mean service/database health, not that collection is open.
+- Render Blueprint sets `WAITLIST_REGISTRATION_ENABLED=false` explicitly. Enabling it requires deliberate owner approval after privacy/security gates.
+- A regression test checks disabled status, 503 response, zero contact rows and zero outbound messages. Existing flow tests opt in only in their isolated test harness.
+
 ### Render (requires owner-approved deployment)
 - Use a single Node Web Service with persistent disk (SQLite is not safe on ephemeral filesystem).
 - Start command: `npm start`
 - Health check path: `/health`
-- Set `DB_PATH` to persistent disk path (e.g. `/var/data/waitlist.sqlite`).
+- Set `DB_PATH` to persistent disk path (e.g. `/var/data/waitlist.sqlite`). Keep `WAITLIST_REGISTRATION_ENABLED=false` in Render until a private test is explicitly approved.
 - Set `HOST=0.0.0.0`, `APP_BASE_URL`, `WAITLIST_API_BASE_URL`, `CORS_ALLOWED_ORIGINS`, `ADMIN_API_KEY`.
 - `render.yaml` sets `TRUST_PROXY=false` by default, so `X-Forwarded-For` is ignored and spoofed headers cannot bypass rate limiting. Enable `TRUST_PROXY=true` **only** after verifying on the real hosting platform that its proxy overwrites `X-Forwarded-For` and blocks direct origin access; **Render proxy behavior is NOT verified**. With `true`, only a valid first-hop IP is used; malformed values fall back to the socket peer. Local tests cover trusted, untrusted and malformed-header modes.
 - Rate limiter is bounded and process-local in-memory (expired-entry pruning, capacity cap, active-window preservation): **not distributed, not shared between instances, resets when the process restarts**; the `render.yaml` reference assumes one instance (`numInstances: 1`). Additional production abuse protection (verified trusted proxy/WAF/shared limiter/monitoring) is still required; in-memory limiting is **not sufficient production protection**.
@@ -61,7 +68,7 @@ The `/waitlist/` page may therefore be publicly visible while clearly reporting 
 ## Required owner configuration before waitlist activation
 
 1. **Legal/privacy owner details** — approved legal entity/name, privacy contact, retention/deletion/consent copy.
-2. **Render deployment** — approved account/service, persistent disk, env vars, HTTPS, single instance, real `TRUST_PROXY` / `X-Forwarded-For` behavior verified (keep `false` unless verified).
+2. **Render deployment** — approved account/service, persistent disk, env vars, HTTPS, single instance, registration kill switch confirmed false, real `TRUST_PROXY` / `X-Forwarded-For` behavior verified (keep `false` unless verified).
 3. **Resend configuration** — approved sender/domain/DNS and secrets; private test mailbox E2E only after approval.
 4. **Waitlist activation** — set `PUBLIC_WAITLIST_ENDPOINT=https://<approved-api>/api/waitlist/subscribe` only after deployment + real-provider verification + owner approval.
 

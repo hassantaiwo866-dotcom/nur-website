@@ -13,6 +13,7 @@ Minimal, privacy-conscious waitlist backend for the Nūr website. Stores only th
 - `GET /api/admin/exports/verified` — server-to-server admin export (requires `ADMIN_API_KEY`); returns verified + consented contacts only with minimum fields (`email`, `consent_timestamp`, `policy_version`, `verified_at`) and no CORS headers. Never exposed to browser JS.
 
 ## Security/privacy defaults
+- **Fail-closed registration:** `WAITLIST_REGISTRATION_ENABLED` defaults to disabled; only the exact string `true` enables POST subscriptions. Disabled requests return 503 before rate limiting, body parsing, SQLite writes, token creation or email delivery. `/api/waitlist/status` reports `registrationEnabled`; service health is independent. Render Blueprint explicitly sets the value to `false`.
 - No raw email verification/unsubscribe/delete tokens stored (SHA-256 hash only); tokens expire and are single-use. Invalidated tokens cannot be reused.
 - Generic subscribe responses (no email enumeration).
 - Server-authoritative consent: server generates `consent_timestamp` and enforces configured `POLICY_VERSION`; client-supplied values are ignored.
@@ -58,6 +59,7 @@ npm start
 - `RATE_LIMIT_MAX` (default 10)
 - `RATE_LIMIT_MAX_ENTRIES` (default 10000; maximum stored IP buckets; expired pruned / oldest active evicted at capacity)
 - `TOKEN_TTL_HOURS` (default 48; verification token lifetime)
+- `WAITLIST_REGISTRATION_ENABLED` (default `false`; enable only for an owner-approved private test or later approved activation, after the required privacy/security gates)
 - `TRUST_PROXY` (default `false`; `true` **only** after verifying the real hosting proxy overwrites `X-Forwarded-For` and blocks direct origin access. Render proxy behavior is **not verified**. When `true`, a syntactically valid first-hop IP is used; malformed values fall back to the socket peer. With `false`, `X-Forwarded-For` is ignored so spoofed headers cannot bypass rate limits.)
 
 ## Render preparation (no deploy performed)

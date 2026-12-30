@@ -22,6 +22,7 @@ async function startServer(envOverrides = {}) {
     EMAIL_OUTBOX_DIR: outbox,
     ADMIN_API_KEY: 'test-admin-key',
     RATE_LIMIT_MAX: '100',
+    WAITLIST_REGISTRATION_ENABLED: 'true',
     POLICY_VERSION: '2026-12-23-test',
     ...envOverrides,
   };
@@ -79,6 +80,22 @@ function assertSecurityHeaders(res) {
   assert.equal(res.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(res.headers.get('referrer-policy'), 'no-referrer');
 }
+
+test('registration is fail-closed when disabled and creates no contact or email', async () => {
+  const s = await startServer({ WAITLIST_REGISTRATION_ENABLED: 'false' });
+  try {
+    const statusRes = await fetch(`${s.base}/api/waitlist/status`);
+    const status = await statusRes.json();
+    assert.equal(status.operational, true);
+    assert.equal(status.registrationEnabled, false);
+
+    const res = await submit(s, { email: 'disabled@example.com', consent: true });
+    assert.equal(res.status, 503);
+    assert.equal((await res.json()).error, 'registration_disabled');
+    assert.equal(s.db.prepare('SELECT COUNT(*) as n FROM contacts').get().n, 0);
+    assert.equal(readOutbox(s.outbox).length, 0);
+  } finally { await stopServer(s); }
+});
 
 test('subscribe requires explicit consent and valid email', async () => {
   const s = await startServer();

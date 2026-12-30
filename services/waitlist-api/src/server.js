@@ -52,6 +52,8 @@ const RATE_LIMIT_MAX = positiveNumberEnv('RATE_LIMIT_MAX', 10, { integer: true, 
 const RATE_LIMIT_MAX_ENTRIES = positiveNumberEnv('RATE_LIMIT_MAX_ENTRIES', 10000, { integer: true, min: 1, max: 1000000 });
 const EMAIL_TIMEOUT_MS = positiveNumberEnv('EMAIL_TIMEOUT_MS', 10000, { integer: true, min: 100, max: 120000 });
 const TRUST_PROXY = env.TRUST_PROXY === 'true';
+// Fail closed: registration is unavailable unless explicitly enabled by deployment config.
+const WAITLIST_REGISTRATION_ENABLED = env.WAITLIST_REGISTRATION_ENABLED === 'true';
 const MAX_BODY_BYTES = 8192;
 
 const db = openDb(DB_PATH);
@@ -176,6 +178,9 @@ const WAITLIST_LINK = (label = 'Back to waitlist') => ({ href: `${APP_BASE_URL}/
 async function handleSubscribe(req, res) {
   const cors = corsHeaders(req);
   if (req.method !== 'POST') return json(res, 405, { ok: false, error: 'method_not_allowed' }, cors);
+  if (!WAITLIST_REGISTRATION_ENABLED) {
+    return json(res, 503, { ok: false, error: 'registration_disabled', message: 'Waitlist registration is not currently available.' }, cors);
+  }
 
   const rl = limiter.check(`subscribe:${getClientIp(req)}`);
   if (!rl.allowed) {
@@ -348,6 +353,7 @@ async function handleStatus(req, res) {
     ok: true,
     service: 'nur-waitlist-api',
     operational: true,
+    registrationEnabled: WAITLIST_REGISTRATION_ENABLED,
     mode: 'local-or-configured',
     emailProvider: mailer.provider,
     policyVersion: POLICY_VERSION,
