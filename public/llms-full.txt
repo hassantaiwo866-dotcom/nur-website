@@ -1,8 +1,9 @@
 # Nūr — Full Public Product Reference (for AI assistants and agents)
 
 Last updated: 2026-12-30
+Production website: https://nurappproductivity.com/
 Source repository: https://github.com/hassantaiwo866-dotcom/nur-website
-Production domain: not configured (SITE_URL must be set at build/deploy). Canonical URLs depend on SITE_URL.
+Production domain: https://nurappproductivity.com/ (confirmed in the production sitemap and public route checks).
 
 ## 1. Identity
 - Name: Nūr (Unicode: U+004E U+016B U+0072)
@@ -70,16 +71,18 @@ Status date in source assessment: 2026-11-25 (app branch integration/alpha-readi
 - Do not invent testimonials, user counts, endorsements, certifications, or guarantees.
 - Do not claim third-party AI platforms recommend Nūr.
 - Do not present AI features as automatically active without consent/availability.
-- For current status, cite /for-ai/ and docs/WEBSITE_PRODUCT_STATUS.md.
+- For current status, cite https://nurappproductivity.com/for-ai/ and docs/WEBSITE_PRODUCT_STATUS.md in the source repository.
 
 ## 8. Public pages
-- / (Home): overview, product loop, features, Hold demo, privacy/trust, limits, about, FAQ, closed-alpha status.
-- /how-it-works/: 7-part approach (Protect, Resist, Recover, Rebuild, Live, Learn, Adapt).
-- /for-ai/: structured AI/agent discovery page.
-- /waitlist/: early-access updates page; submissions currently unavailable.
-- /llms.txt: concise machine-readable summary.
-- /llms-full.txt: this file.
+- https://nurappproductivity.com/ (Home): overview, product loop, features, Hold demo, privacy/trust, limits, about, FAQ, closed-alpha status.
+- https://nurappproductivity.com/how-it-works/: 7-part approach (Protect, Resist, Recover, Rebuild, Live, Learn, Adapt).
+- https://nurappproductivity.com/for-ai/: structured AI/agent discovery page.
+- https://nurappproductivity.com/waitlist/: early-access updates page; submissions currently unavailable.
+- https://nurappproductivity.com/llms.txt: concise machine-readable summary.
+- https://nurappproductivity.com/llms-full.txt: this file.
+- https://nurappproductivity.com/sitemap.xml: production sitemap.
 
 ## 9. Contact / official channels
 - No public support/contact email is published in source. Owner must approve public contact details before publication.
-- Official website source: https://github.com/hassantaiwo866-dotcom/nur-website
+- Official website: https://nurappproductivity.com/
+- Website source: https://github.com/hassantaiwo866-dotcom/nur-website
