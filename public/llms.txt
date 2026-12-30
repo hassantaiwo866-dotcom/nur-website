@@ -1,6 +1,6 @@
 # Nūr
 
-> Nūr is a self-control, protection, recovery and personal-growth product being built to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits. Public website: https://github.com/hassantaiwo866-dotcom/nur-website (source). Production domain: not yet configured.
+> Nūr is a self-control, protection, recovery and personal-growth product being built to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits. Public website: https://nurappproductivity.com/. Website source: https://github.com/hassantaiwo866-dotcom/nur-website. Production domain: https://nurappproductivity.com.
 
 ## What Nūr is
 - A digital wellbeing / self-control product (Android app in development; public website is informational).
@@ -25,7 +25,9 @@
 - /for-ai/ : structured public information for AI assistants and agents
 - /waitlist/ : early-access updates page (submissions currently unavailable)
 - /llms-full.txt : expanded public product reference
+- /sitemap.xml : public route sitemap
 
 ## Official source
+- Production website: https://nurappproductivity.com/
 - Website source: https://github.com/hassantaiwo866-dotcom/nur-website
 - App source (reference): https://github.com/hassantaiwo866-dotcom/N-r
