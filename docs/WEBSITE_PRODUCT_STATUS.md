@@ -1,4 +1,4 @@
-﻿# Nūr Website — Application Product Status
+# Nūr Website — Application Product Status
 
 **Purpose:** Public-claims control for the Nūr website  
 **Status:** Initial evidence-based assessment  
@@ -7,7 +7,7 @@
 **Reviewed branch:** `integration/alpha-readiness`  
 **Website repository:** `hassantaiwo866-dotcom/nur-website`
 
-**Website waitlist note (2026-12-29 update):** The website repository now contains a separate early-access waitlist reference implementation (`services/waitlist-api`, `/waitlist/` page). It is **implemented locally / tested locally / not deployed / not publicly operational**; public registration is inactive, real email delivery is unverified, hosting/persistent storage is unverified, and privacy/legal approval is outstanding. See `docs/WAITLIST_ARCHITECTURE.md` and `docs/DEPLOYMENT_READINESS.md`. This does not change the application feature statuses assessed below.
+**Website waitlist note (updated 2026-12-30):** The website repository now contains a separate early-access waitlist reference implementation (`services/waitlist-api`, `/waitlist/` page). It is **implemented locally / tested locally / not deployed / not publicly operational**; public registration is inactive, real email delivery is unverified, hosting/persistent storage is unverified, and privacy/legal approval is outstanding. See `docs/WAITLIST_ARCHITECTURE.md` and `docs/DEPLOYMENT_READINESS.md`. This does not change the application feature statuses assessed below.
 
 ---
 

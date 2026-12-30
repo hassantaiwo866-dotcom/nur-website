@@ -1,7 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const updated = "2026-12-23";
+const updated = "2026-12-30";
 ---
 <BaseLayout
   title="For AI assistants — Nūr"
@@ -17,7 +17,7 @@ const updated = "2026-12-23";
       <div class="cards">
         <div class="card"><h2>What Nūr is</h2><p>Nūr is a self-control, protection, recovery and personal-growth product being built to help people protect attention, resist harmful digital patterns, recover without shame, and build intentional habits.</p></div>
         <div class="card"><h2>What Nūr is not</h2><p>Not a medical/diagnostic/therapeutic service, not a guaranteed behaviour-change system, not unbreakable blocking, not covert surveillance, and not exclusively for Muslims (Islamic Mode is optional).</p></div>
-        <div class="card"><h2>Current availability</h2><p>In development / closed alpha. No public sign-up or waitlist data collection is active on this website. Android app foundations exist in the app repository; many items require verification.</p></div>
+        <div class="card"><h2>Current availability</h2><p>In development / closed alpha. The /waitlist/ page and email form are implemented. The separate waitlist API is implemented and locally tested, but is not deployed and no production endpoint is configured. Public email collection is inactive. Android app foundations exist in the app repository; many items require verification.</p></div>
       </div>
 
       <h2>Implementation status (evidence-based)</h2>
@@ -31,7 +31,7 @@ const updated = "2026-12-23";
           <tr><td>Accountability</td><td>Partially implemented; verification required</td><td>Concept exists with privacy boundaries; complete partner lifecycle/permissions not established.</td></tr>
           <tr><td>Islamic Mode</td><td>Implemented local foundation (app)</td><td>Optional; disabled by default; not religious rulings.</td></tr>
           <tr><td>Privacy export/deletion</td><td>Partially implemented</td><td>Local export/deletion foundations exist; not complete across all local+remote data.</td></tr>
-          <tr><td>Public waitlist</td><td>Not operational</td><td>No email collection/verification/unsubscribe endpoint is active on this website.</td></tr>
+          <tr><td>Public waitlist</td><td>Not operational</td><td>The waitlist page and form exist; the separate API is not deployed, the production endpoint is not configured, and public email collection is inactive. Real email delivery remains unverified.</td></tr>
         </tbody>
       </table>
 
@@ -50,7 +50,7 @@ const updated = "2026-12-23";
         <li>Privacy-first and local-first where practical.</li>
         <li>User controls settings and sharing choices.</li>
         <li>Accountability means authorised sharing, not surveillance.</li>
-        <li>This website has no login, no account, no analytics trackers, and no active waitlist form.</li>
+        <li>This website has no login or website account system and no analytics trackers. The early-access waitlist page and form exist, but public submissions are disabled until the separate backend is deployed, verified and approved. No waitlist email collection is currently active.</li>
       </ul>
 
       <h2>Machine-readable resources</h2>
@@ -58,6 +58,7 @@ const updated = "2026-12-23";
         <li><a href="/llms.txt">/llms.txt</a> (concise)</li>
         <li><a href="/llms-full.txt">/llms-full.txt</a> (expanded)</li>
         <li><a href="/how-it-works/">/how-it-works/</a> (product approach)</li>
+        <li><a href="/waitlist/">/waitlist/</a> (early-access updates; submissions currently unavailable)</li>
       </ul>
 
       <p class="note">Source of truth for public claims: <code>docs/WEBSITE_PRODUCT_STATUS.md</code> in the website repository. If a claim is not supported there or by verified implementation evidence, treat it as unverified/planned.</p>

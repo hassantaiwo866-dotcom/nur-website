@@ -1,7 +1,7 @@
 # Nūr Website — AI Discovery Architecture
 
 **Status:** Implemented (static public resources)
-**Date:** 2026-12-23
+**Date:** 2026-12-30
 **Scope:** Public website only. No private app data, no secrets, no internal docs exposed beyond what is intentionally public.
 
 ## Objective
@@ -14,6 +14,7 @@ Make Nūr understandable and accurately describable by search engines, AI assist
 | `/llms.txt` | Concise machine-readable product summary | Public facts only; includes status/limits. |
 | `/llms-full.txt` | Expanded product reference | Evidence-based status, limits, privacy, AI guidance. |
 | `/for-ai/` | Human+agent readable discovery page | Structured status table; clear implemented vs partial vs not operational. |
+| `/waitlist/` | Early-access updates page | Form exists; submissions unavailable until the separate backend is deployed, verified and approved. |
 | `/sitemap.xml` | Crawlable route list | Generated from `src/pages/sitemap.xml.ts`; requires `SITE_URL` for absolute URLs. Without `SITE_URL` it emits an empty urlset with a comment (no invented domain). |
 | `/robots.txt` | Crawl policy | Allows crawling; references public resources; no sitemap URL hardcoded until domain approved. |
 | JSON-LD (`WebSite` + `SoftwareApplication`) | Structured metadata | Embedded in `BaseLayout.astro`; truthful in-development/closed-alpha status; no fake ratings/reviews. |

@@ -1,8 +1,10 @@
 # Nūr Website — Closed Alpha Access Specification
 
-**Status:** Proposed access flow; closed-state status copy implemented on homepage; request flow not implemented
-**Date:** 25 November 2026
-**Website branch:** `feature/website-design-system`
+**Status:** Closed-alpha remains invite-only; separate product-updates waitlist is implemented locally but not deployed or publicly operational
+**Original document date:** 25 November 2026
+**Website branch at original assessment:** `feature/website-design-system`
+
+**Decision update — 30 December 2026:** The historical no-waitlist decision in sections 11–12 is superseded only as to the existence of the website waitlist page, form and separate backend reference implementation. These are implemented locally and tested locally, but are not deployed or publicly operational. This update does not open closed-alpha applications and does not authorise public email collection. The separate decision not to add website sign-up/sign-in remains in force.
 **App baseline checked:** `integration/alpha-readiness` at `055d9cc5d3e8fa0f7bd87fa0fe8defdb819ef9fc`
 
 ---
@@ -11,10 +13,10 @@
 
 The Join Alpha journey should let interested people request consideration for a limited early release without implying that access is immediate, guaranteed or currently open.
 
-This document specifies the experience and backend requirements. It does **not** mean a waitlist, registration form, email service, invitation system or app distribution channel currently exists.
+This document records the original closed-alpha access requirements. The statement below reflects the position when this specification was first written; the 30 December 2026 update at the top of this document supersedes it only for the separate product-updates waitlist page, form and local backend reference implementation. Those components are not deployed or publicly operational. No public closed-alpha application or website authentication flow is authorised.
 
 Until the complete flow is implemented, tested and approved:
-- Do not display an active submission form.
+- Do not display an active closed-alpha application form. The separate product-updates waitlist may be displayed only in its clearly unavailable state while public collection remains disabled.
 - Do not collect email addresses through an improvised contact form, public issue, social-media comment or direct message.
 - Do not describe the alpha as open.
 - Use a non-interactive status message such as: **“Nūr is in development. Closed-alpha access details will be announced here when applications open.”**
@@ -117,7 +119,7 @@ If the address can receive mail, a verification message will be sent shortly. Ch
 **Verified state:**
 Your email is verified. Your request can now be considered for a future alpha group. Verification does not guarantee an invitation.
 
-**Waitlist/full state:**
+**Historical closed-alpha application paused state (not public product-waitlist copy):**
 Requests are currently paused while we support the existing test group. We will update this page when the next application window is confirmed.
 
 **Decline state:**
@@ -211,20 +213,22 @@ Do not open applications until all are complete:
 
 ## 12. Implementation boundary
 
-This specification does not implement a form, waitlist database, email integration, admin dashboard, invitation service, CAPTCHA, analytics, app distribution or legal compliance. Do not collect real applicant data until the full operational and privacy review is complete.
+At the time this original specification was written, it did not implement a form, waitlist database, email integration, admin dashboard, invitation service, CAPTCHA, analytics, app distribution or legal compliance. The separate product-updates waitlist page, form and API reference implementation were added later, as recorded in the 30 December 2026 update above. Do not collect real closed-alpha applicant data without a separately approved access process and completed operational and privacy review.
 
 
 ## 11. Current homepage status implementation
 
-The homepage closing callout in `src/components/home/AlphaCallout.astro` and the shared footer state that Nūr is in development and closed-alpha applications are not open. The callout links to the existing How Nūr Works section only.
+The homepage closing callout in `src/components/home/AlphaCallout.astro` states that Nūr is in development and closed-alpha applications are not open. It links to How Nūr Works and the early-access waitlist page.
 
-No email address, age confirmation or other personal information is collected. There is no waitlist, application submission, email verification, invitation workflow or download link. This is a status display, not an alpha access system.
+The `/waitlist/` page and email-only consent form are implemented. The separate waitlist API reference implementation is also implemented and locally tested. Neither is publicly operational: the API has not been deployed, the production endpoint is not configured, and no public email collection is active.
 
-The status must be changed only after the application process, privacy notice, legal review, support ownership and distribution method are implemented and verified.
+The waitlist is for product and early-access updates. It is not a closed-alpha application, acceptance or invitation. Closed-alpha access remains separately invite-only.
 
-## 12. Handover decision: no website authentication or waitlist for this release
+## 12. Historical handover decision: no website authentication; waitlist decision superseded
 
-**Decision date:** 20 December 2026
+**Original decision date:** 20 December 2026
+
+**Historical decision status:** Superseded on 30 December 2026 only regarding the waitlist page and backend implementation. The closed-alpha access policy and no-website-authentication decision remain applicable.
 
 ### Sign-up / sign-in pages
 
@@ -241,27 +245,22 @@ now.
 
 ### Waitlist / early access
 
-There is **no functional waitlist**. The only current UI is the honest closed-state status callout
-described in section 11. No form, local-storage fallback, fake success state or covert tracking was
-introduced. This matches section 1 and section 8: an active submission form must not be shown while
-applications are closed and no secured backend exists.
+The original no-waitlist decision below is superseded by the implementation recorded on 30 December 2026.
 
-Early access means a small, carefully supported closed alpha with limited places, controlled
-invitation batches and explicit alpha limitations. Requests would be consideration only, never a
-guarantee of access. The minimum data would be email, age eligibility and privacy acknowledgement,
-with a separate optional product-updates consent. Submitted data would be used only to verify the
-address, manage the request and send necessary alpha status messages.
+The website now contains an early-access waitlist page and form, together with a separate backend reference implementation. These are implemented and tested locally, but the backend is not deployed and the production endpoint is not configured. The form does not collect or submit email addresses while the endpoint is unavailable. No public waitlist operation is active.
 
-The required next steps before any collection are:
+This waitlist is separate from closed-alpha applications. It is intended for product and early-access updates, not an application, acceptance or guarantee of an invitation. Public collection must remain disabled until the deployment, security, email-provider, privacy and owner-approval requirements in `docs/WAITLIST_ARCHITECTURE.md` and `docs/DEPLOYMENT_READINESS.md` are satisfied.
+
+The following closed-alpha access requirements remain a separate future specification; they do not describe the current waitlist form.
+
+Closed-alpha access remains a separate, controlled and invite-only process. The public product-updates waitlist is not an application channel and does not establish eligibility or acceptance.
+
+Any future closed-alpha invitation process must satisfy these requirements before invitations are issued:
 
 1. Approve the adult-only alpha policy and supported-device/known-issues list.
-2. Select and secure a waitlist backend isolated from app user data, with server-side validation,
-   rate limiting, single-use expiring tokens and least-privilege credentials.
-3. Complete legal/privacy review, define the data controller and contact, and publish retention and
-   deletion periods.
-4. Implement double opt-in, unsubscribe and a failure path that never claims submission succeeded
-   unless the backend confirms it.
-5. Only then change the homepage status and add a real request flow.
+2. Define the invitation process, selection authority, invitation limits and withdrawal procedure.
+3. Complete legal/privacy review, define the responsible data controller and contact, and document retention and deletion periods for any separately collected alpha information.
+4. Verify the app distribution, installation, onboarding, support and incident-response processes.
+5. Ensure invitation messages accurately describe eligibility, limitations, consent and the absence of guaranteed outcomes.
 
-Until all five steps are complete, the status copy must remain closed and must not imply that an
-application was submitted.
+These requirements govern closed-alpha invitations only. They do not require a public alpha application form and do not prevent the separate product-updates waitlist from being developed or deployed after its own approval and verification gates are satisfied.

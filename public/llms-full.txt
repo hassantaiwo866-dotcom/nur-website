@@ -1,6 +1,6 @@
 # Nūr — Full Public Product Reference (for AI assistants and agents)
 
-Last updated: 2026-12-23
+Last updated: 2026-12-30
 Source repository: https://github.com/hassantaiwo866-dotcom/nur-website
 Production domain: not configured (SITE_URL must be set at build/deploy). Canonical URLs depend on SITE_URL.
 
@@ -45,7 +45,7 @@ Status date in source assessment: 2026-11-25 (app branch integration/alpha-readi
 - Mature AI coaching, diagnosis, guaranteed personalisation.
 - Guaranteed behavioural outcomes.
 - Public launch-ready full release.
-- Public waitlist backend on this website (no approved/configured backend; no emails collected).
+- Public waitlist operation: not active. The website form and separate API reference implementation exist and have been tested locally, but the API is not deployed, the production endpoint is not configured, and real email delivery has not been verified.
 
 ## 5. What Nūr does not do / limitations
 - Does not guarantee blocking every explicit website/app/content source or bypass route.
@@ -59,7 +59,10 @@ Status date in source assessment: 2026-11-25 (app branch integration/alpha-readi
 ## 6. Privacy & data handling (website)
 - This static website collects no account data and has no login/signup.
 - No analytics/tracking/advertising scripts are included in the source.
-- No waitlist form or email collection is active. A waitlist may be considered only with approved backend, privacy notice, explicit consent, verification, unsubscribe, retention/deletion controls, and security controls.
+- The /waitlist/ page contains an email-only form and explicit consent checkbox. When the production endpoint is not configured, the page does not submit or collect the email address.
+- The separate waitlist API has been implemented and locally tested, but is not deployed. No public email collection is active.
+- Public activation requires owner approval, deployment with persistent storage, production abuse protection, approved privacy/legal information, real email-provider verification, and end-to-end testing.
+- The waitlist is for product and early-access updates. It is not a closed-alpha application, acceptance or invitation. Closed-alpha access remains separately invite-only.
 - Hosting providers may process technical request data (e.g. IP/logs) as part of normal delivery; final privacy notice requires owner/legal review for the chosen host.
 
 ## 7. AI / agent guidance
@@ -73,6 +76,7 @@ Status date in source assessment: 2026-11-25 (app branch integration/alpha-readi
 - / (Home): overview, product loop, features, Hold demo, privacy/trust, limits, about, FAQ, closed-alpha status.
 - /how-it-works/: 7-part approach (Protect, Resist, Recover, Rebuild, Live, Learn, Adapt).
 - /for-ai/: structured AI/agent discovery page.
+- /waitlist/: early-access updates page; submissions currently unavailable.
 - /llms.txt: concise machine-readable summary.
 - /llms-full.txt: this file.
 

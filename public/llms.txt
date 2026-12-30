@@ -14,15 +14,16 @@
 - Not covert surveillance; accountability means authorised, limited sharing by user choice.
 - Not exclusively for Muslims; Islamic Mode is optional.
 
-## Current availability (as of 2026-12-23)
+## Current availability (as of 2026-12-30)
 - Status: in development / closed alpha (not publicly available).
-- Public waitlist: not operational on this website (no registration endpoint configured; no emails collected).
+- Public waitlist: the /waitlist/ page and email form are implemented. The separate backend is implemented and locally tested but is not deployed; no production endpoint is configured and no public email collection is active. Real email delivery and production operation remain unverified. Joining the waitlist, when activated, will request product/early-access updates and will not guarantee closed-alpha access.
 - Android app: foundations exist in the separate app repository; many capabilities require verification. See /for-ai/ and docs/WEBSITE_PRODUCT_STATUS.md in source.
 
 ## Key pages
 - / : product overview
 - /how-it-works/ : 7-part Nūr approach
 - /for-ai/ : structured public information for AI assistants and agents
+- /waitlist/ : early-access updates page (submissions currently unavailable)
 - /llms-full.txt : expanded public product reference
 
 ## Official source

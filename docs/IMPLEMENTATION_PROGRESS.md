@@ -319,7 +319,7 @@ Verification: pending local production build and browser/device review.
 - The browser title and metadata already used `Nūr`; no typography or visual-identity changes
   were made. No plain `Nur` visible references remain in the current source.
 
-### Sign-up / sign-in and waitlist decision
+### Historical status at time of entry — sign-up / sign-in and waitlist decision (superseded 30 December 2026)
 
 - Documentation consistently places accounts in the Android application and forbids inventing
   website authentication. Dedicated sign-up/sign-in pages are **not required** for this release;
@@ -360,3 +360,24 @@ Verification: pending local production build and browser/device review.
   hand-written WebGL, which is not justified by the current architecture.
 
 No new dependencies, commits, pushes, merges or branch changes.
+---
+
+### Phase 12 clarification — 30 December 2026
+
+The earlier waitlist statements in this implementation history describe the state at the time they were written. They are historical, not the current implementation status.
+
+The website now contains:
+- An email-only early-access waitlist page with explicit consent.
+- A separate Node/SQLite waitlist API reference implementation.
+- Local backend tests and a documented deployment-readiness boundary.
+
+Current operational status:
+- Implemented locally and tested locally.
+- Waitlist API not deployed.
+- Production endpoint not configured.
+- Public email collection inactive.
+- Real email delivery and production operation unverified.
+
+The waitlist is for product and early-access updates, not closed-alpha applications or guaranteed invitations. The decision not to add website sign-up/sign-in remains in force.
+
+See `docs/WAITLIST_ARCHITECTURE.md`, `docs/DEPLOYMENT_READINESS.md` and `docs/CLOSED_ALPHA_ACCESS_SPEC.md` for the current position.
