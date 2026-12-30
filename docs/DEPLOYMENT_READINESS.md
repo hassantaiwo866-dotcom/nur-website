@@ -1,7 +1,7 @@
 # Nūr Website — Deployment Readiness
 
-**Status:** IMPLEMENTED LOCALLY / TESTED LOCALLY / NOT DEPLOYED / NOT PUBLICLY OPERATIONAL
-**Date:** 2026-12-29
+**Status:** STATIC WEBSITE DEPLOYED / CUSTOM DOMAIN ROUTES VERIFIED IN PART / WAITLIST API NOT DEPLOYED
+**Date:** 2026-12-30
 
 ## Build / runtime
 
@@ -14,11 +14,20 @@
 
 ## Static website deployment and waitlist activation are separate decisions
 
-The Astro website is a static build and can be deployed independently of the waitlist API. A static website deployment does not authorise or activate waitlist collection.
+The Astro website is deployed independently of the waitlist API. The production domain is `https://nurappproductivity.com/`. A static website deployment does not authorise or activate waitlist collection.
 
 Keep `PUBLIC_WAITLIST_ENDPOINT` unset in the static website build until the separate API has been deployed, production security and privacy requirements have been approved, real email delivery and end-to-end flows have been verified, and the owner explicitly approves activation.
 
 The `/waitlist/` page may therefore be publicly visible while clearly reporting that submissions are unavailable.
+
+## Static production evidence (30 December 2026)
+
+- User confirmed that `https://nurappproductivity.com/for-ai/` loads successfully in a private/incognito window.
+- User supplied the production `/sitemap.xml` response. It contains four absolute URLs on `https://nurappproductivity.com/`: home, `/how-it-works/`, `/for-ai/`, and `/waitlist/`.
+- The sitemap output demonstrates that the production build has an effective `SITE_URL` value for this domain.
+- The user supplied the current `/llms.txt` body, which still incorrectly states that the production domain is not configured. The public AI text resources are being corrected on a dedicated branch.
+- The corrected `/llms.txt` and `/llms-full.txt` have not yet been verified on the production domain. Do not mark this task complete until their deployed content is checked.
+- This evidence does not establish Universal SSL configuration, complete browser/device QA, accessibility, performance, or every route's current HTTP status.
 
 ## Waitlist deployment preparation (Render + Resend target, not deployed)
 
@@ -49,17 +58,17 @@ The `/waitlist/` page may therefore be publicly visible while clearly reporting 
 - Do not send real emails until owner approves a private test mailbox test.
 - Real-provider verification required before any public registration.
 
-## Required owner configuration before upload/activation
+## Required owner configuration before waitlist activation
 
-1. **Approved production domain** — set `SITE_URL=https://<approved-domain>` for production builds.
-2. **Legal/privacy owner details** — approved legal entity/name, privacy contact, retention/deletion/consent copy.
-3. **Render deployment** — approved account/service, persistent disk, env vars, HTTPS, single instance, real `TRUST_PROXY` / `X-Forwarded-For` behavior verified (keep `false` unless verified).
-4. **Resend configuration** — approved sender/domain/DNS and secrets; private test mailbox E2E only after approval.
-5. **Waitlist activation** — set `PUBLIC_WAITLIST_ENDPOINT=https://<approved-api>/api/waitlist/subscribe` only after deployment + real-provider verification + owner approval.
+1. **Legal/privacy owner details** — approved legal entity/name, privacy contact, retention/deletion/consent copy.
+2. **Render deployment** — approved account/service, persistent disk, env vars, HTTPS, single instance, real `TRUST_PROXY` / `X-Forwarded-For` behavior verified (keep `false` unless verified).
+3. **Resend configuration** — approved sender/domain/DNS and secrets; private test mailbox E2E only after approval.
+4. **Waitlist activation** — set `PUBLIC_WAITLIST_ENDPOINT=https://<approved-api>/api/waitlist/subscribe` only after deployment + real-provider verification + owner approval.
 
 ## What is already prepared
 
 - Static Astro build passes (5 pages including 404).
+- Production site is served at `https://nurappproductivity.com/`; observed sitemap uses absolute URLs for the four public routes.
 - `SITE_URL`-driven canonical/social metadata and sitemap (no hardcoded domain).
 - `robots.txt`, `llms.txt`, `llms-full.txt`, `/for-ai/` present.
 - `/waitlist/` page implemented (email + explicit consent + validation); submits only to configured HTTPS `PUBLIC_WAITLIST_ENDPOINT`.
@@ -69,6 +78,7 @@ The `/waitlist/` page may therefore be publicly visible while clearly reporting 
 
 ## What still requires real verification
 
+- Corrected production `/llms.txt` and `/llms-full.txt` response after deployment.
 - Render persistent-disk deployment behavior (real service).
 - Real Resend delivery (test mailbox only, owner-approved); mocked tests are not delivery verification.
 - Real end-to-end: submit -> GET confirmation -> POST verify -> GET confirmation -> POST unsubscribe/delete on deployed env.
@@ -83,7 +93,7 @@ The `/waitlist/` page may therefore be publicly visible while clearly reporting 
 
 1. Confirm owner items above.
 2. On Windows: `npm.cmd ci`
-3. `set SITE_URL=https://<approved-domain>` (PowerShell: `$env:SITE_URL='https://<approved-domain>'`)
+3. Set `SITE_URL=https://nurappproductivity.com` for production builds (PowerShell: `$env:SITE_URL='https://nurappproductivity.com'`).
 4. Keep `PUBLIC_WAITLIST_ENDPOINT` unset until waitlist backend is deployed and real-provider E2E passes.
 5. `npm.cmd run build`
 6. Upload contents of `dist/` to static host.

@@ -7,4 +7,4 @@ Allow: /
 # /for-ai/
 # /waitlist/ (informational only; no active collection)
 
-# Sitemap: configure SITE_URL and sitemap integration before production deployment.
+Sitemap: https://nurappproductivity.com/sitemap.xml
