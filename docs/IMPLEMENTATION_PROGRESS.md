@@ -407,3 +407,17 @@ See `docs/WAITLIST_ARCHITECTURE.md`, `docs/DEPLOYMENT_READINESS.md` and `docs/CL
 - The corrected AI text files and robots sitemap directive still require a successful Cloudflare Pages deployment and production readback.
 - The waitlist API remains undeployed and public email collection must remain inactive.
 - No DNS, Cloudflare settings, production branch, or existing open PR was changed.
+
+
+## 30 December 2026 — Hero globe visibility and motion refinement (review branch)
+
+### Changes prepared
+- Increased the mobile hero globe opacity from 0.58 to 0.76 and the narrow-mobile value from 0.48 to 0.70 so its green grid and land detail remain more legible behind the hero content.
+- Added extremely slow surface rotation (0.018 radians per second; approximately one revolution every 5.8 minutes) while retaining the existing moving light and orbital rings.
+- Kept the existing visibility/page-visibility pause behavior, low-power renderer preference, pixel-ratio cap, static image fallback and reduced-motion behavior.
+- No new dependency, analytics or external request added.
+
+### Verification boundary
+- Source changes are on `refine/hero-globe-visibility-motion` and are not merged or deployed.
+- Local Astro build, real-device comparison and browser performance checks remain pending.
+- The supplied phone and desktop-emulation photographs show a visual difference, but do not establish a single root cause. Compare the same URL, browser zoom, viewport, device-pixel ratio, color mode and WebGL availability during QA.

@@ -235,6 +235,7 @@ async function mountGlobe(host: HTMLElement) {
 
       previousFrameTime = timestamp;
       elapsed += deltaSeconds;
+      globe.rotation.y += deltaSeconds * 0.018;
       globeMaterial.uniforms.uTime.value = elapsed;
       orbitOne.rotation.y += deltaSeconds * 0.12;
       orbitTwo.rotation.y -= deltaSeconds * 0.09;
