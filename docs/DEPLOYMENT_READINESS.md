@@ -12,6 +12,14 @@
 - Preview: `npm run preview`
 - Output: `dist/`
 
+## Static website deployment and waitlist activation are separate decisions
+
+The Astro website is a static build and can be deployed independently of the waitlist API. A static website deployment does not authorise or activate waitlist collection.
+
+Keep `PUBLIC_WAITLIST_ENDPOINT` unset in the static website build until the separate API has been deployed, production security and privacy requirements have been approved, real email delivery and end-to-end flows have been verified, and the owner explicitly approves activation.
+
+The `/waitlist/` page may therefore be publicly visible while clearly reporting that submissions are unavailable.
+
 ## Waitlist deployment preparation (Render + Resend target, not deployed)
 
 ### Implemented locally / tested locally
