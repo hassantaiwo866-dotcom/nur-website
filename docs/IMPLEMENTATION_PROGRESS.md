@@ -1,6 +1,8 @@
 # Nūr Website — Implementation Progress
 
-**Updated:** 25 November 2026  
+**Updated:** 30 December 2026  
+**Current change branch:** `fix/production-domain-ai-discovery`
+
 **Branch:** `feature/website-design-system`
 
 ## Current milestone: homepage foundation and first secondary page
@@ -381,3 +383,27 @@ Current operational status:
 The waitlist is for product and early-access updates, not closed-alpha applications or guaranteed invitations. The decision not to add website sign-up/sign-in remains in force.
 
 See `docs/WAITLIST_ARCHITECTURE.md`, `docs/DEPLOYMENT_READINESS.md` and `docs/CLOSED_ALPHA_ACCESS_SPEC.md` for the current position.
+
+
+---
+
+## 30 December 2026 — Production domain and AI-discovery metadata correction
+
+### Changed
+- Updated `public/llms.txt` to identify `https://nurappproductivity.com/` as the production website instead of saying the domain is not configured.
+- Updated `public/llms-full.txt` with the production website and canonical public route URLs, while preserving the existing implementation-status and waitlist limitations.
+- Updated `public/robots.txt` with `Sitemap: https://nurappproductivity.com/sitemap.xml`.
+- Clarified the `SITE_URL` build-time comment in `astro.config.mjs`.
+- Updated `docs/AI_DISCOVERY_ARCHITECTURE.md` and `docs/DEPLOYMENT_READINESS.md` with user-supplied production evidence and remaining verification requirements.
+
+### Production evidence available before this change
+- User confirmed `/for-ai/` loads on the custom domain in a private window.
+- User supplied a sitemap containing the four production-domain routes.
+- User supplied the stale `/llms.txt` content that prompted this correction.
+
+### Verification boundary
+- All changed files were read back from the dedicated GitHub branch after the writes.
+- No local Astro build, test suite, browser test, or post-deployment HTTP check was run as part of this change.
+- The corrected AI text files and robots sitemap directive still require a successful Cloudflare Pages deployment and production readback.
+- The waitlist API remains undeployed and public email collection must remain inactive.
+- No DNS, Cloudflare settings, production branch, or existing open PR was changed.
