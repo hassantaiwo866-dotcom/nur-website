@@ -1,0 +1,109 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout
+  title="Privacy notice — Nūr"
+  description="How the Nūr website handles information, what is not currently collected, and how to contact the project about privacy."
+>
+  <section class="privacy-page section">
+    <div class="container">
+      <header class="page-heading">
+        <p class="eyebrow">PRIVACY &amp; TRUST</p>
+        <h1 class="display-heading">Your information deserves clarity.</h1>
+        <p class="lead">This notice explains the current handling of information on the Nūr public website. It is separate from the privacy controls and data practices of the Nūr Android app.</p>
+        <p class="updated">Last updated: 30 December 2026</p>
+      </header>
+
+      <aside class="status-note" aria-label="Current collection status">
+        <strong>Current status: the website waitlist is not collecting email addresses.</strong>
+        <p>The waitlist form is visible but its production endpoint is not configured. Submitting while it is unavailable does not send or store the email address. This notice will be revised before any waitlist collection is enabled.</p>
+      </aside>
+
+      <div class="policy-content">
+        <section>
+          <h2>1. Who operates this website</h2>
+          <p>Nūr is currently an independently operated project and is not being presented as a registered company. The responsible website operator can be contacted at <a href="mailto:nurofficial0121@gmail.com">nurofficial0121@gmail.com</a>.</p>
+          <p>If a company is registered, this notice will be updated with its correct legal name and relevant contact details. Registration is not claimed until it has actually been completed.</p>
+        </section>
+
+        <section>
+          <h2>2. Information processed when you visit</h2>
+          <p>The website does not provide user accounts or sign-in. Nūr does not intentionally collect information through analytics, advertising pixels or behavioural tracking scripts.</p>
+          <p>Like most websites, the hosting and network infrastructure may process technical request information to deliver and protect the site. This can include an IP address, requested page, request time, browser or device information, and security events. The site is hosted using Cloudflare Pages; Cloudflare's own infrastructure and privacy terms govern its processing and any logs it maintains. Nūr does not control the provider's internal retention periods.</p>
+        </section>
+
+        <section>
+          <h2>3. Waitlist and email collection</h2>
+          <p>The early-access waitlist is intended only for product and early-access updates. It is not a closed-alpha application and does not guarantee an invitation.</p>
+          <p><strong>The waitlist is currently inactive.</strong> The website's endpoint is not configured, so the form does not submit an email address while unavailable. Do not send personal information by replying to a status message or through public social posts.</p>
+          <p>Before collection is enabled, this notice will be updated to identify the live service providers, the exact information collected, the purposes and lawful basis, the approved retention periods, and the process for exercising data rights. The prepared system is designed to use an email address and explicit consent, with verification and limited operational records. That design description is not a statement that collection is currently happening.</p>
+        </section>
+
+        <section>
+          <h2>4. How information may be used</h2>
+          <p>Technical information processed by the hosting provider may be used to deliver the website, maintain availability, prevent abuse and investigate security incidents. Nūr does not use website visit data to build advertising profiles.</p>
+          <p>If the waitlist is activated in the future, email information will be used only for the purposes clearly stated beside the form, such as sending requested product updates and managing confirmation or unsubscribe requests. Any change to those purposes will require an updated notice and appropriate choice.</p>
+        </section>
+
+        <section>
+          <h2>5. Service providers and international processing</h2>
+          <p>Cloudflare provides the current website hosting platform. If the separate waitlist service is later deployed, its planned architecture uses a hosting/database provider and an email delivery provider. Those services are not currently authorised to receive waitlist submissions from this website.</p>
+          <p>Some service providers may process information outside Nigeria. Before waitlist activation, the actual providers, their roles, relevant safeguards and applicable transfer arrangements must be reviewed and reflected here. No claim is made that this review is complete.</p>
+        </section>
+
+        <section>
+          <h2>6. Retention and deletion</h2>
+          <p>Nūr has not adopted a public retention schedule for waitlist records because public collection is not active. The provisional cleanup period in the engineering documentation is not an approved policy and must not be treated as a promise to visitors.</p>
+          <p>Technical logs are subject to the hosting provider's operational practices and retention terms. Before any waitlist launch, Nūr will publish the approved periods for pending, verified and unsubscribed records, explain deletion handling, and configure the service to follow them.</p>
+        </section>
+
+        <section>
+          <h2>7. Your privacy choices and rights</h2>
+          <p>Depending on the circumstances and applicable law, you may have rights to request access to personal information, correction, deletion, restriction or objection to certain processing, and to withdraw consent where processing relies on consent. You may also have the right to raise a concern with the Nigeria Data Protection Commission.</p>
+          <p>To make a privacy enquiry or request, email <a href="mailto:nurofficial0121@gmail.com">nurofficial0121@gmail.com</a>. Please provide enough detail for us to understand the request, but do not send passwords, identity documents or other sensitive information unless we explain a secure and necessary method. We may need to verify a request before acting. Rights are subject to applicable legal conditions and exceptions.</p>
+        </section>
+
+        <section>
+          <h2>8. Security</h2>
+          <p>Reasonable measures will be used to protect information handled by Nūr and its service providers. No internet transmission or storage system can be guaranteed completely secure. The waitlist must not be activated until its production hosting, access controls, abuse protection, backups and email delivery have been reviewed and tested.</p>
+        </section>
+
+        <section>
+          <h2>9. Children</h2>
+          <p>This public website is not designed to invite children to submit personal information. The waitlist remains inactive. Any future eligibility and age-related requirements will be stated clearly before collection begins.</p>
+        </section>
+
+        <section>
+          <h2>10. Changes to this notice</h2>
+          <p>This notice will change as the website, hosting arrangements, business registration and waitlist operation develop. Material changes will be reflected here with a revised date. The version in force when any future data is collected will be made available to the visitor.</p>
+        </section>
+
+        <section class="contact-panel">
+          <p class="eyebrow">PRIVACY CONTACT</p>
+          <h2>Questions or requests?</h2>
+          <p>Contact the Nūr website operator at <a href="mailto:nurofficial0121@gmail.com">nurofficial0121@gmail.com</a>.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .privacy-page { min-height: 70vh; }
+  .page-heading { max-width: 820px; }
+  .page-heading h1 { margin: 1rem 0; font-size: clamp(2.7rem, 6vw, 5rem); }
+  .lead { max-width: 720px; color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.8; }
+  .updated { color: var(--color-text-muted); font-size: .82rem; }
+  .status-note { max-width: 900px; margin: 2rem 0; padding: 1.2rem 1.4rem; border: 1px solid var(--color-border); border-left: 3px solid var(--color-accent); border-radius: 0 1rem 1rem 0; background: var(--color-surface); }
+  .status-note strong { color: var(--color-text); }
+  .status-note p { margin: .5rem 0 0; color: var(--color-text-muted); }
+  .policy-content { max-width: 850px; margin-top: 3rem; }
+  .policy-content section { padding: 1.5rem 0; border-bottom: 1px solid var(--color-border); }
+  .policy-content h2 { margin: 0 0 .8rem; font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 1.9rem); font-weight: 400; line-height: 1.25; }
+  .policy-content p { color: var(--color-text-muted); line-height: 1.85; }
+  .policy-content a { color: var(--color-accent); text-underline-offset: 3px; overflow-wrap: anywhere; }
+  .contact-panel { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--color-border); border-radius: 1rem; background: var(--color-surface); }
+  .contact-panel h2 { margin-top: .5rem; }
+  @media (max-width: 640px) { .status-note, .contact-panel { padding: 1.1rem; } }
+</style>
