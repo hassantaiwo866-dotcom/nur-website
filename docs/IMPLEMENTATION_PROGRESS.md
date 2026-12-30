@@ -421,3 +421,18 @@ See `docs/WAITLIST_ARCHITECTURE.md`, `docs/DEPLOYMENT_READINESS.md` and `docs/CL
 - Source changes are on `refine/hero-globe-visibility-motion` and are not merged or deployed.
 - Local Astro build, real-device comparison and browser performance checks remain pending.
 - The supplied phone and desktop-emulation photographs show a visual difference, but do not establish a single root cause. Compare the same URL, browser zoom, viewport, device-pixel ratio, color mode and WebGL availability during QA.
+
+
+### Verification update — 30 December 2026
+
+The earlier pending items above have since been checked:
+
+- User ran `npm.cmd install` successfully and `npm.cmd run build` completed successfully (5 static pages; 2.35 seconds reported).
+- User checked the globe on a physical phone over the local development server and confirmed visibility, text readability and subtle rotation.
+- User compared the desktop browser at the same viewport and confirmed the globe is equally clear.
+- GitHub Cloudflare Pages check for commit `3ef05900c304c201b43095cc58722eb8d0b8467a` completed successfully and published a branch preview at `https://refine-hero-globe-visibility.nur-website.pages.dev`.
+- This is a branch preview deployment only. The production branch and custom domain were not changed by this PR.
+- Browser performance profiling and Lighthouse/WebPageTest measurements remain outstanding.
+- Dependency audit on the local install reports five vulnerabilities (Astro moderate, SVGO moderate, css-select high, css-what moderate, domutils high). This is a pre-existing dependency-tree issue and is being investigated separately; no forced downgrade or dependency override has been applied.
+
+The PR description and this update supersede the earlier pending build/device statements above. No production deployment or waitlist activation is authorised by this change.
